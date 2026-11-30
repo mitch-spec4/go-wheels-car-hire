@@ -78,10 +78,12 @@ add_action(
 );
 
 /**
- * Elementor currently loads Poppins, Inter and Outfit with all 18 weights
- * each, plus Lexend. The refine stylesheet sets every heading and body style,
- * so those requests are dropped and the trimmed request above replaces them.
- * This happens only on the front end, never in the Elementor editor.
+ * Elementor loads Poppins and Inter with all 18 weights and italics each.
+ * The request above replaces them with only the weights the refined design
+ * uses. Only those two handles are dropped. Lexend (the kit's global font,
+ * served locally) and Outfit (used in two spots) are left alone, so no
+ * element falls back to a different typeface. Front end only, never the
+ * Elementor editor.
  */
 add_filter(
 	'style_loader_tag',
@@ -89,7 +91,7 @@ add_filter(
 		if ( is_admin() || gw_refine_is_elementor_editor() ) {
 			return $tag;
 		}
-		if ( 0 === strpos( $handle, 'elementor-gf-' ) ) {
+		if ( 'elementor-gf-poppins' === $handle || 'elementor-gf-inter' === $handle ) {
 			return '';
 		}
 		return $tag;

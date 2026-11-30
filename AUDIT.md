@@ -61,7 +61,7 @@ Airport Transfers, Short-Term Rentals and Long-Term Rentals have **no pages of t
 ## 3. What I intend to improve
 
 ### Visual layer (CSS only; no content changes)
-1. **Typography.** Use two families instead of four: **Poppins** for headings (already the visible face of the brand) and **Inter** for body text. Only the weights in use are loaded, which cuts roughly 70 font files to about 7. Headings get tighter tracking and proper sentence case: the capitalize transform is removed, but the stored text is untouched. The type scale is fluid, so headings don't jump between breakpoints.
+1. **Typography.** Headings use **Poppins** (already the visible face of the brand) and body text uses **Inter**. Only the weights in use are loaded (Poppins 500/600/700, Inter 400/500/600) instead of all 18 weights and italics of each, which removes about 36 font files per page. Lexend (the kit's global font, served locally) and Outfit (two small uses) are left as they are. Headings get tighter tracking and proper sentence case: the capitalize transform is removed, but the stored text is untouched. The type scale is fluid, so headings don't jump between breakpoints.
 2. **Colour.** Same palette, used with more discipline. Ochre gold is for actions and accents only, near-black ink is for type and the footer, and warm cream/paper are for section rhythm. Button gold is deepened slightly (`#A47C1B` → `#8F6C17`) so white button text passes WCAG AA. It reads as the same colour.
 3. **Spacing and alignment.** Consistent section padding, max line length on body copy, and an even gap between cards.
 4. **Buttons.** One button system: solid gold primary, ink-outline secondary, quiet hover lift and a visible keyboard focus ring. Elementor's "wobble" hover animation is replaced with a calmer one.
@@ -159,6 +159,7 @@ Please confirm whether there are two branches (Runda and Kahawa Sukari) or one c
 - Nissan Sylphy card lists both "Petrol" and "Diesel", where the other cards show the gearbox
 - Duplicate blog posts: `top-5-most-reliable-executive-cars-for-business-travelers` and `…-2`
 - Social Chat contact name is still the plugin default ("John Doe").
+- The live homepage logs a JavaScript error, `gsap is not defined` (found without the plugin installed). Some script expects the GSAP animation library and it isn't loaded. Nothing visible breaks, but it should be checked.
 
 ---
 
@@ -166,7 +167,7 @@ Please confirm whether there are two branches (Runda and Kahawa Sukari) or one c
 
 | Area | Before | After |
 |---|---|---|
-| Type | 4 families, all weights, Title Case Everywhere | Poppins headings with tight tracking and sentence case, Inter body, about 7 font files |
+| Type | 4 families, 36+ font files, Title Case Everywhere | Poppins headings and Inter body with sentence case, 6 font files for those two |
 | Buttons | Mixed gold, white, black and wobble animation | One primary (deep gold), one secondary (ink outline), calm lift on hover, AA contrast |
 | Sections | Flat white/cream blocks | Alternating paper/cream rhythm with fine hairlines. Dark ink for the CTA banner and footer. |
 | Cards | Thin grey border, mixed ratios | Hairline frame, consistent image ratio, refined price and CTA, soft hover depth |

@@ -120,7 +120,7 @@
 		var fold = window.innerHeight * 0.92;
 		var items = [];
 		doc.querySelectorAll(selector).forEach(function (el) {
-			if (el.closest('.elementor-location-header, .elementor-location-popup, .elementor-invisible, .animated, [data-settings*="_animation"], .swiper, .elementor-sticky, [data-settings*="sticky"], .elementor-motion-effects-element')) { return; }
+			if (el.closest('.elementor-location-header, .elementor-location-footer, .elementor-location-popup, .elementor-invisible, .animated, [data-settings*="_animation"], .swiper, .elementor-sticky, [data-settings*="sticky"], .elementor-motion-effects-element')) { return; }
 			if (el.getBoundingClientRect().top < fold) { return; }
 			el.classList.add('gw-reveal');
 			items.push(el);
@@ -135,13 +135,24 @@
 			});
 		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
 		items.forEach(function (el) { io.observe(el); });
-		// Safety: never leave content hidden (e.g. printing, odd scroll containers).
-		window.addEventListener('beforeprint', function () { items.forEach(function (el) { el.classList.add('gw-reveal--in'); }); });
-		setTimeout(function () {
+		// Safety net: a fast jump (End key, anchor link, scroll restore) can skip
+		// the observer. On every scroll, reveal anything at or above the bottom
+		// of the viewport so content can never stay hidden.
+		var pending = items.length, raf = false;
+		function sweep() {
+			raf = false;
+			var vh = window.innerHeight;
 			items.forEach(function (el) {
-				if (el.getBoundingClientRect().bottom < 0) { el.classList.add('gw-reveal--in'); }
+				if (!el.classList.contains('gw-reveal--in') && el.getBoundingClientRect().top < vh) {
+					el.classList.add('gw-reveal--in');
+				}
 			});
-		}, 4000);
+		}
+		window.addEventListener('scroll', function () {
+			if (!raf) { raf = true; window.requestAnimationFrame(sweep); }
+		}, { passive: true });
+		window.addEventListener('beforeprint', function () { items.forEach(function (el) { el.classList.add('gw-reveal--in'); }); });
+		setTimeout(sweep, 1500);
 	}
 
 	/* ---------------------------------------------------------------

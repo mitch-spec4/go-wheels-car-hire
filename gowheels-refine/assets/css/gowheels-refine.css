@@ -65,7 +65,7 @@ body.gw-refine:not(#gw) {
 		.elementor-headline, .elementskit-post-body .entry-title, .ekit-accordion-title, .elementkit-nav-link,
 		.product_title, .woocommerce-loop-product__title, .custom-car-title, .elementor-counter-title) {
 		font-family: var(--gw-font-display);
-		letter-spacing: -0.022em;
+		letter-spacing: -0.012em;
 		text-transform: none; /* the kit forced Title Case On Every Word */
 		text-wrap: balance;
 	}
@@ -583,8 +583,10 @@ body.gw-refine:not(#gw) {
 	& .site-main.page:not(.elementor) {
 		padding-block: clamp(32px, 4vw, 64px) var(--gw-section-y);
 	}
-	& .site-main .page-content :is(p, li) { font-size: 17px; line-height: 1.75; color: var(--gw-text); max-width: 72ch; }
-	& .site-main .page-content :is(h2, h3) { color: var(--gw-ink); margin-top: 1.6em; }
+	/* Direct children only: Elementor pages wrap their content in a div, so
+	   these never touch Elementor widgets, buttons or headings. */
+	& .site-main .page-content > :is(p, ul, ol) { font-size: 17px; line-height: 1.75; color: var(--gw-text); max-width: 72ch; }
+	& .site-main .page-content > :is(h2, h3) { color: var(--gw-ink); margin-top: 1.6em; }
 	& .site-main .post .entry-title a,
 	& .site-main article.post .entry-title a { color: var(--gw-ink); font-family: var(--gw-font-display); font-weight: 600; letter-spacing: -0.02em; }
 	& .site-main article.post .entry-title a:hover { color: var(--gw-gold-ink); }
@@ -592,7 +594,7 @@ body.gw-refine:not(#gw) {
 	& .site-main article.post img { border-radius: var(--gw-r); }
 	& .site-main .pagination,
 	& .site-main nav.navigation { margin-top: 40px; font-weight: 600; }
-	& .site-main .page-content a,
+	& .site-main .page-content > :is(p, ul, ol) a,
 	& .site-main .pagination a { color: var(--gw-gold-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 	/* ==============================================================
@@ -784,7 +786,8 @@ body.gw-refine:not(#gw) {
 			color: var(--gw-ink);
 			font-variant-numeric: tabular-nums;
 		}
-		& .elementor-widget-button .elementor-button { min-height: 44px; padding: 12px 20px; }
+		& .elementor-widget-button .elementor-button { min-height: 44px; padding: 12px 18px; white-space: nowrap; }
+		& .elementor-widget-button { flex: none; }
 	}
 
 	/* Category hero ("CHOOSE YOUR CAR / Town & Economy Cars Collection") */
@@ -861,6 +864,12 @@ body.gw-refine:not(#gw) {
 		transition: border-color var(--gw-dur) var(--gw-ease), box-shadow var(--gw-dur) var(--gw-ease);
 	}
 	& :is(.elementor-field-group textarea.elementor-field, textarea.wpcf7-form-control) { min-height: 120px; line-height: 1.6; }
+	/* Elementor puts the .elementor-field class on the select's wrapper as well
+	   as the select itself. Draw the box once, on the select. */
+	& div.elementor-field-group.elementor-field-type-select div.elementor-select-wrapper.elementor-field {
+		border: 0; padding: 0; min-height: 0; background: transparent; box-shadow: none;
+	}
+	& .elementor-field-group .elementor-select-wrapper select.elementor-field-textual { width: 100%; }
 	& :is(.elementor-field-group .elementor-field, .wpcf7-form-control, .woocommerce form .input-text, .woocommerce form select):focus {
 		outline: none;
 		border-color: var(--gw-gold);
@@ -919,7 +928,7 @@ body.gw-refine:not(#gw) {
 	   18. Icon boxes & image boxes (Rent to Own, About stats, packages)
 	   ============================================================== */
 	& .elementor-widget-icon-box .elementor-icon-box-title,
-	& .elementor-widget-image-box .elementor-image-box-title { font-weight: 600; color: inherit; }
+	& .elementor-widget-image-box .elementor-image-box-title { font-weight: 600; }
 	& .elementor-widget-icon-box .elementor-icon-box-description,
 	& .elementor-widget-image-box .elementor-image-box-description { line-height: 1.65; }
 	& .elementor-widget-icon-list .elementor-icon-list-icon :is(i, svg) { transition: transform var(--gw-dur) var(--gw-ease); }
@@ -1098,17 +1107,14 @@ body.gw-refine:not(#gw) {
 		& .elementor-section-wrap,
 		& [data-elementor-type="wp-page"] { overflow-x: clip; }
 
-		/* Home About: the second image was positioned off the left edge */
-		& .elementor-element-1dadce3 .elementor-widget-image { max-width: 100%; }
-		& .elementor-element-1dadce3 .elementor-motion-effects-parent .elementor-widget-image.elementor-absolute,
-		& .elementor-element-1dadce3 .elementor-motion-effects-parent .elementor-widget-image[class*="elementor-absolute"] {
-			position: relative;
-			left: auto; right: auto; top: auto; bottom: auto;
-			inset: auto;
-			width: 100%;
-			margin-top: 14px;
-			transform: none;
+		/* Home About: Elementor's horizontal scroll-parallax slides the second
+		   image 250px off the left edge on phones. Elementor writes that
+		   transform inline, so !important is the only way to override it. */
+		& .elementor-element-1dadce3 .elementor-motion-effects-element,
+		& .elementor-element-1dadce3 .elementor-motion-effects-element .elementor-widget-container {
+			transform: none !important;
 		}
+		& .elementor-element-1dadce3 .elementor-widget-image { max-width: 100%; margin-top: 14px; }
 		& .elementor-element-1dadce3 .elementor-widget-image img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 
 		& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title { font-size: clamp(2rem, 8.5vw, 2.5rem); line-height: 1.1; }
