@@ -71,6 +71,13 @@
 			if (cs.backgroundColor === GOLD) { el.classList.add('gw-gold-bg'); }
 			else if (cs.color === GOLD) { el.classList.add('gw-gold-ink'); }
 		});
+		// Kit primary (champagne #C8A951) behind white text or icons: 2.3:1.
+		// Tag them so CSS can switch the foreground to ink.
+		var CHAMP = 'rgb(200, 169, 81)';
+		doc.querySelectorAll('.elementor-button, .elementor-icon, .wpcf7-submit').forEach(function (el) {
+			var cs = window.getComputedStyle(el);
+			if (cs.backgroundColor === CHAMP && /^rgb\(25[0-5], 25[0-5], 25[0-5]\)$/.test(cs.color)) { el.classList.add('gw-champ-bg'); }
+		});
 		// Gold section bands (inner page titles and similar).
 		doc.querySelectorAll('.elementor-section, .e-con').forEach(function (el) {
 			if (window.getComputedStyle(el).backgroundColor === GOLD) { el.classList.add('gw-gold-band'); }

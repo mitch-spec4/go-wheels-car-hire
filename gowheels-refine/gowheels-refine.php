@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Go-Wheels Refine
  * Description:       Visual and usability refinement layer for the existing Go-Wheels Elementor site. Adds styling, a mobile action bar and link fixes without changing any page content. Deactivate to restore the previous look.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Go-Wheels Car Hire & Sales Ltd
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GW_REFINE_VERSION', '1.0.0' );
+define( 'GW_REFINE_VERSION', '1.1.0' );
 define( 'GW_REFINE_URL', plugin_dir_url( __FILE__ ) );
 define( 'GW_REFINE_DIR', plugin_dir_path( __FILE__ ) );
 
