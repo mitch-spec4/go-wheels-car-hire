@@ -80,7 +80,7 @@ function layout({ title, desc, body, route, ogImage, dark }) {
 <meta property="og:title" content="${esc(full)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">${ogImage ? `<meta property="og:image" content="${esc(ogImage)}">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://gowheels.co.ke" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400..800&family=Space+Mono:wght@400;700&display=swap">
 <link rel="icon" href="${esc(S.logo)}">
 <link rel="stylesheet" href="/assets/css/site.css">
 ${jsonld}
@@ -167,7 +167,7 @@ pages['/'] = () => {
 <p class="eyebrow hero2__eyebrow">Car hire · Earn · Rent to own</p>
 <h1 class="hero2__h1">${H.headline.map((l, i) => `<a href="${H.links[i]}" style="--i:${i}"><small>0${i + 1}</small><span>${esc(l)}</span></a>`).join('')}</h1>
 <div class="hero2__row"><p class="lead hero2__text">${esc(H.text)}</p>
-<div class="hero__cta"><a class="btn btn--gold" href="/fleet/">Book a car ${ico.arrow}</a><a class="btn btn--ghost-light" href="/contact/">Get in touch</a><a class="btn btn--wa" href="${wa('Hello Go-Wheels, I’m interested in your car hire services.')}" target="_blank" rel="noopener">${ico.wa} WhatsApp</a></div></div>
+<div class="hero__cta"><a class="btn btn--ink" href="/fleet/">Book a car ${ico.arrow}</a><a class="btn" href="/contact/">Get in touch</a><a class="btn btn--wa" href="${wa('Hello Go-Wheels, I’m interested in your car hire services.')}" target="_blank" rel="noopener">${ico.wa} WhatsApp</a></div></div>
 <form class="finder finder--bar" id="finder" action="/fleet/" method="get"><div class="field"><label for="fc">Type of car</label><select id="fc" name="c"><option value="">Any type of car</option>${collections.map((c) => `<option value="${c.slug}">${esc(c.title)}</option>`).join('')}</select></div>
 <div class="field"><label for="ff">Pick-up</label><input id="ff" type="date" name="from"></div><div class="field"><label for="ft">Return</label><input id="ft" type="date" name="to"></div>
 <div class="field"><label for="fw">Town</label><select id="fw" name="town"><option value="">Any town</option>${S.towns.map((t) => `<option>${t}</option>`).join('')}</select></div>
@@ -207,7 +207,7 @@ ${S.services.map((s, i) => `<a class="tile s${i + 1} rv" href="${s.href}"><img s
 <div class="steps" style="border-color:rgba(255,255,255,.25)">${S.steps.map((s, i) => `<div class="step rv" style="border-color:rgba(255,255,255,.14)"><div class="step__n" style="color:var(--gold-bright)">0${i + 1}</div><h3>${esc(s.title)}</h3><div>${s.text.split('\n\n').map((p) => `<p style="color:rgba(242,239,231,.7)">${esc(p)}</p>`).join('')}</div><img src="${esc(s.image)}" alt="" loading="lazy"></div>`).join('')}</div>
 </div></section>
 
-<section class="section"><div class="banner rv"><img src="${esc(S.banner.image)}" alt="" loading="lazy"><p class="eyebrow" style="color:var(--gold-bright)">Go-Wheels</p><h2 class="h-lg" style="max-width:14ch">${esc(S.banner.title)}</h2><p>${esc(S.banner.text)}</p><a class="btn btn--gold" href="/fleet/">Book a car ${ico.arrow}</a></div></section>
+<section class="section"><div class="banner rv"><img src="${esc(S.banner.image)}" alt="" loading="lazy"><p class="eyebrow">Go-Wheels</p><h2 class="h-lg" style="max-width:14ch">${esc(S.banner.title)}</h2><p>${esc(S.banner.text)}</p><a class="btn btn--gold" href="/fleet/">Book a car ${ico.arrow}</a></div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
 <div class="section-head"><div><p class="eyebrow">Reviews</p><h2 class="h-lg">Our customers’ reviews</h2></div></div>
@@ -215,7 +215,7 @@ ${S.services.map((s, i) => `<a class="tile s${i + 1} rv" href="${s.href}"><img s
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap duo">
-<div class="duo__card duo__card--gold rv"><p class="eyebrow" style="color:var(--ink)">Earn with my car</p><h3>Your car works for you.</h3><p>${esc(S.earn.sub)}</p><a class="btn btn--ink" href="/earn/" style="align-self:start">Lease my car today ${ico.arrow}</a></div>
+<div class="duo__card duo__card--gold rv"><p class="eyebrow">Earn with my car</p><h3>Your car works for you.</h3><p>${esc(S.earn.sub)}</p><a class="btn btn--ink" href="/earn/" style="align-self:start">Lease my car today ${ico.arrow}</a></div>
 <div class="duo__card duo__card--ink rv"><p class="eyebrow">Rent to own</p><h3>${esc(S.rto.sub)}</h3><p>${esc(S.rto.intro[1])}</p><a class="btn btn--gold" href="/rent-to-own/" style="align-self:start">Get a free quote ${ico.arrow}</a></div>
 </div></section>
 
@@ -284,7 +284,7 @@ pages['/travel/'] = () => {
 	return layout({
 		title: 'Kenya travel & car hire packages', route: '/travel/', ogImage: T.hero.image,
 		desc: 'Airport transfers, safari and game drives, 4×4 adventures, camping, cross-country trips and corporate transfers across Kenya.',
-		body: `<section class="hero" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="banner" style="margin:0;max-width:none;min-height:min(70vh,640px);display:flex;flex-direction:column;justify-content:flex-end"><img src="${esc(T.hero.image)}" alt="" fetchpriority="high"><p class="eyebrow" style="color:var(--gold-bright)">Kenya travel packages</p><h1 class="h-xl" style="max-width:14ch">${esc(T.hero.title)}</h1><p>${esc(T.hero.text)}</p><div class="hero__cta"><a class="btn btn--wa" href="${wa(T.hero.waText)}" target="_blank" rel="noopener">${ico.wa} Plan my trip on WhatsApp</a><a class="btn btn--ghost-light" href="#quote">Request a custom quote</a></div></div></div></section>
+		body: `<section class="hero" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap"><div class="banner" style="margin:0;max-width:none;min-height:min(70vh,640px);display:flex;flex-direction:column;justify-content:flex-end"><img src="${esc(T.hero.image)}" alt="" fetchpriority="high"><p class="eyebrow">Kenya travel packages</p><h1 class="h-xl" style="max-width:14ch">${esc(T.hero.title)}</h1><p>${esc(T.hero.text)}</p><div class="hero__cta"><a class="btn btn--wa" href="${wa(T.hero.waText)}" target="_blank" rel="noopener">${ico.wa} Plan my trip on WhatsApp</a><a class="btn btn--ghost-light" href="#quote">Request a custom quote</a></div></div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Explore travel packages</p><h2 class="h-lg">Eight ways to see Kenya.</h2></div><p class="lead muted" style="max-width:48ch">${esc(T.intro)}</p></div>
 <div class="rows">${T.packages.map((p) => { const img = p.image || (bySlug[p.imageCar] || {}).image || ''; return `<article class="prow rv"><div class="prow__img"><img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy"></div><div><h3>${esc(p.title)}</h3><p class="muted">${esc(p.text)}</p><p style="margin:18px 0 0;font-weight:600">Include:</p><ul class="ticks">${p.include.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><div class="form-actions"><button class="btn btn--ink" data-reserve="${esc(p.title)}" data-title="Request a quote" data-sub="${esc(p.title)}">Request quote</button><a class="btn btn--wa" href="${wa(p.wa)}" target="_blank" rel="noopener">${ico.wa} Plan this trip</a></div></div></article>`; }).join('')}</div></div></section>
 <section class="section dark"><div class="wrap cols2"><div><p class="eyebrow">Why Go-Wheels</p><h2 class="h-lg">${esc(T.why.title)}</h2><p class="lead muted" style="margin-top:20px">${esc(T.why.text)}</p></div><div class="cards3" style="grid-template-columns:1fr 1fr">${T.why.points.map((p) => `<div class="info"><h3>${esc(p)}</h3></div>`).join('')}</div></div></section>
