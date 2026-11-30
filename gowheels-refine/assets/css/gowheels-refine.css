@@ -1,5 +1,5 @@
 /*!
- * Go-Wheels Refine: visual layer
+ * Go-Wheels Refine: visual layer (v2, premium theme at the end of this file)
  * ------------------------------------------------------------------
  * Refines the existing Elementor site. It does not replace it.
  *  - Every rule sits under `body.gw-refine:not(#gw)`. The `:not(#gw)`
@@ -1146,6 +1146,352 @@ body.gw-refine:not(#gw) {
 		}
 		& .gw-reveal { opacity: 1; transform: none; }
 		& :is(.elementor-button, .woocommerce ul.products li.product, .elementskit-post-image-card):hover { transform: none; }
+	}
+}
+
+/* ======================================================================
+   PREMIUM THEME (v2)
+   Same markup, same content, same links. Only the look changes:
+   ink + champagne gold, a high-contrast serif for display headings,
+   sharper corners, tracked uppercase buttons, hairline gold details.
+   Later in the file than everything above, so it wins ties.
+   ====================================================================== */
+:root {
+	--gw-ink: #0F0E0C;
+	--gw-ink-2: #1A1815;
+	--gw-ivory: #F6F2EA;
+	--gw-ivory-2: #EEE8DC;
+	--gw-gold-hair: rgba(200, 169, 81, .28);
+	--gw-font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+	--gw-r-sm: 2px;
+	--gw-r: 4px;
+	--gw-r-lg: 6px;
+	--gw-line: #E3DCCD;
+	--gw-cream: var(--gw-ivory);
+	--gw-paper: #FAF7F1;
+}
+
+body.gw-refine:not(#gw) {
+	background-color: var(--gw-ivory);
+
+	/* ---------- Display type: serif for the big statements ---------- */
+	& :is(.elementor-widget-heading h1.elementor-heading-title, .elementor-widget-heading h2.elementor-heading-title,
+		.elementor-widget-animated-headline .elementor-headline, .product_title, .site-main .page-header .entry-title,
+		.elementor-widget-heading h3.elementor-heading-title.elementor-size-xl):not(.elementor-location-footer *) {
+		font-family: var(--gw-font-serif);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+		line-height: 1.04;
+		font-variant-numeric: lining-nums;
+	}
+	/* The animated category headline mixes plain and highlighted words */
+	& .elementor-widget-animated-headline :is(.elementor-headline-plain-text, .elementor-headline-dynamic-text, .elementor-headline-dynamic-wrapper) {
+		font-family: var(--gw-font-serif);
+		font-weight: 600;
+		letter-spacing: -0.015em;
+	}
+	& .elementor-widget-animated-headline .elementor-headline-dynamic-text { font-style: italic; color: var(--gw-gold-ink); }
+	& :is(.custom-car-title, .e-con.e-child .elementor-heading-title, .elementskit-accordion .ekit-accordion-title) { font-variant-numeric: lining-nums; }
+	@media (min-width: 768px) {
+		& .elementor-element-3f7c8fa .elementor-motion-effects-element { max-width: 860px; }
+	}
+
+	/* ---------- Buttons: tracked caps, sharp corners ---------- */
+	& .elementor-button,
+	& .wpcf7-submit,
+	& .woocommerce :is(button.button, a.button, input.button) {
+		text-transform: uppercase;
+		font-size: 12.5px;
+		letter-spacing: .13em;
+		font-weight: 600;
+		padding: 17px 32px;
+		border-radius: var(--gw-r-sm);
+	}
+	& .elementor-button:hover { box-shadow: 0 14px 28px -14px rgba(0, 0, 0, .55); }
+
+	/* ---------- Header ---------- */
+	& .elementor-location-header .elementor-element-c236d35 {
+		border-radius: var(--gw-r);
+		background: rgba(255, 255, 255, .97);
+		border: 0;
+		border-bottom: 2px solid var(--gw-champagne);
+		box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .5);
+	}
+	& .elementskit-navbar-nav > li > a {
+		font-size: 12.5px;
+		font-weight: 600;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+	}
+
+	/* Photo banners on inner pages (categories, Rent to Own, FAQs): ink overlay
+	   instead of the gold wash. The home hero keeps its own treatment. */
+	& [data-elementor-type="wp-page"] > :first-child:not(.elementor-element-242fca8) > .elementor-background-overlay {
+		background-color: var(--gw-ink);
+		background-image: none;
+		opacity: .74;
+	}
+
+	/* ---------- Inner page title bands ---------- */
+	& .gw-gold-band {
+		background-color: var(--gw-ink);
+		background-image:
+			radial-gradient(900px 320px at 85% -20%, rgba(200, 169, 81, .22), transparent 65%),
+			linear-gradient(180deg, rgba(255, 255, 255, .04), transparent 40%);
+		border-bottom: 1px solid var(--gw-gold-hair);
+	}
+	& [data-elementor-type="wp-page"] > :first-child.gw-gold-band :is(h1, h2).elementor-heading-title {
+		font-family: var(--gw-font-serif);
+		font-weight: 600;
+		font-size: clamp(2.75rem, 1.6rem + 4vw, 5rem);
+		letter-spacing: -0.02em;
+		line-height: 1;
+		color: var(--gw-white);
+	}
+	& [data-elementor-type="wp-page"] > :first-child.gw-gold-band :is(p, .elementor-widget-text-editor) {
+		color: var(--gw-champagne);
+		letter-spacing: .2em;
+		font-size: 12px;
+	}
+
+	/* ---------- HOME: hero ---------- */
+	& .elementor-element-242fca8 > .elementor-background-overlay {
+		background-image:
+			linear-gradient(180deg, rgba(8, 7, 5, .55) 0%, rgba(8, 7, 5, .55) 45%, rgba(8, 7, 5, .9) 100%),
+			radial-gradient(900px 500px at 50% 110%, rgba(200, 169, 81, .18), transparent 70%);
+	}
+	& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title {
+		font-family: var(--gw-font-serif);
+		font-weight: 500;
+		font-size: clamp(2.9rem, 1.3rem + 5.2vw, 6rem);
+		line-height: .98;
+		letter-spacing: -0.025em;
+	}
+	& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title span {
+		font-style: italic;
+		font-weight: 500;
+		color: var(--gw-champagne);
+	}
+	& .elementor-element-242fca8 .elementor-element-005f594 {
+		font-size: 17px;
+		color: rgba(255, 255, 255, .8);
+		letter-spacing: .01em;
+	}
+	/* Secondary hero button becomes a ghost button */
+	& .elementor-element-242fca8 .elementor-element-9df76a5 .elementor-button {
+		background: transparent;
+		color: var(--gw-white);
+		border: 1px solid rgba(255, 255, 255, .55);
+	}
+	& .elementor-element-242fca8 .elementor-element-9df76a5 .elementor-button:hover {
+		background: var(--gw-white);
+		color: var(--gw-ink);
+		border-color: var(--gw-white);
+	}
+	& .elementor-element-242fca8 .elementor-element-a9f2c51 .elementor-button { background-color: var(--gw-champagne); color: var(--gw-ink); }
+	& .elementor-element-242fca8 .elementor-element-a9f2c51 .elementor-button.gw-gold-bg { background-color: var(--gw-champagne); }
+	& .elementor-element-242fca8 .elementor-element-a9f2c51 .elementor-button:hover { background-color: var(--gw-white); color: var(--gw-ink); }
+
+	/* ---------- HOME: about ---------- */
+	& .elementor-element-1dadce3 { background-color: var(--gw-ivory); }
+	& .elementor-element-1dadce3 .elementor-element-b3181f3 .elementor-widget-heading .elementor-heading-title {
+		font-family: var(--gw-font-serif);
+		font-weight: 500;
+		font-size: clamp(2.75rem, 1.4rem + 4.2vw, 5.25rem);
+		letter-spacing: -0.025em;
+		line-height: 1;
+	}
+	& .elementor-element-1dadce3 .elementor-widget-image img { border-radius: var(--gw-r); }
+	& .elementor-progress-bar { background-color: var(--gw-champagne); }
+	& .elementor-progress-wrapper { background: var(--gw-line); height: 3px; }
+	& .elementor-progress-bar { height: 3px; }
+
+	/* ---------- HOME: services (dark) ---------- */
+	& .elementor-element-9af9262,
+	& .elementor-element-3f7c8fa {
+		background-color: var(--gw-ink);
+		background-image: radial-gradient(1100px 420px at 90% 0%, rgba(200, 169, 81, .10), transparent 60%);
+	}
+	& .elementor-element-9af9262 h2.elementor-heading-title {
+		color: var(--gw-white);
+		font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.5rem);
+		font-weight: 500;
+	}
+	& .elementor-element-9af9262 :is(p, .elementor-widget-text-editor) { color: rgba(255, 255, 255, .72); }
+	& .elementor-element-9af9262 .elementor-button {
+		background: transparent;
+		color: var(--gw-champagne);
+		border: 1px solid var(--gw-champagne);
+	}
+	& .elementor-element-9af9262 .elementor-button.gw-gold-bg { background: transparent; border-color: var(--gw-champagne); }
+	& .elementor-element-9af9262 .elementor-button:hover { background: var(--gw-champagne); color: var(--gw-ink); }
+	& .elementor-element-3f7c8fa .elementor-motion-effects-element {
+		background: var(--gw-ink-2);
+		border: 1px solid var(--gw-gold-hair);
+		border-radius: var(--gw-r);
+		box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+	}
+	& .elementor-element-3f7c8fa h2.elementor-heading-title {
+		font-family: var(--gw-font-serif);
+		font-size: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+		font-weight: 600;
+		color: var(--gw-white);
+		line-height: 1.1;
+	}
+	& .elementor-element-3f7c8fa :is(.elementor-widget-text-editor, p) { color: rgba(255, 255, 255, .66); }
+	& .elementor-element-3f7c8fa .elementor-button {
+		color: var(--gw-champagne);
+		border: 0;
+		border-bottom: 1px solid var(--gw-champagne);
+		border-radius: 0;
+		padding: 0 0 4px;
+		background: transparent;
+		letter-spacing: .14em;
+		font-size: 11.5px;
+	}
+	& .elementor-element-3f7c8fa .elementor-button:hover { color: var(--gw-white); background: transparent; border-color: var(--gw-white); box-shadow: none; }
+
+	/* ---------- HOME: banner ---------- */
+	& .elementor-element-c8c1fd1 h2.elementor-heading-title {
+		font-family: var(--gw-font-serif);
+		font-weight: 500;
+		font-size: clamp(2.75rem, 1.3rem + 4.4vw, 5rem);
+		line-height: 1;
+	}
+	& .elementor-element-c8c1fd1 .elementor-button { background: var(--gw-champagne); color: var(--gw-ink); }
+	& .elementor-element-c8c1fd1 .elementor-button:hover { background: var(--gw-white); }
+
+	/* ---------- HOME: how it works / reviews / faq / blog ---------- */
+	& .elementor-element-e3e9198 { background-color: var(--gw-ivory-2); }
+	& .elementor-element-4b0be84 { background-color: var(--gw-ivory); }
+	& .elementor-element-763a7ce { background-color: var(--gw-white); }
+	& .elementor-element-993b586 { background-color: var(--gw-ivory); }
+	& :is(.elementor-element-e3e9198, .elementor-element-4b0be84, .elementor-element-763a7ce, .elementor-element-993b586) h2.elementor-heading-title {
+		font-size: clamp(2.25rem, 1.3rem + 3vw, 4rem);
+		font-weight: 500;
+	}
+	& .elementkit-tab-nav .elementkit-nav-link.active { background-color: var(--gw-ink); }
+	& .elementkit-tab-nav .elementkit-nav-link.active.gw-gold-bg { background-color: var(--gw-ink); }
+	& .elementkit-tab-content .elementkit-tab-pane { border-radius: var(--gw-r); }
+	& .elementkit-tab-content :is(h2, h3).elementor-heading-title { font-family: var(--gw-font-serif); font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 600; }
+
+	& .elementskit-commentor-content p {
+		font-family: var(--gw-font-serif);
+		font-size: clamp(1.35rem, 1.05rem + 1vw, 1.9rem);
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.005em;
+	}
+	& .elementskit-single-testimonial-slider { border-radius: var(--gw-r); border-color: var(--gw-line); background: var(--gw-white); }
+
+	/* FAQ: flat, ruled list instead of boxes */
+	& .elementskit-accordion .elementskit-card {
+		background: transparent;
+		border: 0;
+		border-bottom: 1px solid var(--gw-line);
+		border-radius: 0;
+		box-shadow: none;
+		margin-bottom: 0;
+	}
+	& .elementskit-accordion .elementskit-card.active { border-color: var(--gw-champagne); box-shadow: none; }
+	& .elementskit-accordion .ekit-accordion-title {
+		font-family: var(--gw-font-serif);
+		font-size: 1.35rem;
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+	& .elementskit-accordion .ekit-accordion--toggler { padding: 24px 4px; }
+	& .elementskit-accordion .elementskit-card-body { padding: 0 4px 26px; }
+
+	/* Blog cards */
+	& .elementskit-post-image-card { border-radius: var(--gw-r); border-color: var(--gw-line); }
+	& .elementskit-post-body .entry-title a {
+		font-family: var(--gw-font-serif);
+		font-size: 1.55rem;
+		font-weight: 600;
+		line-height: 1.12;
+		letter-spacing: 0;
+	}
+	& .elementskit-btn.whitespace--normal {
+		font-size: 11.5px;
+		letter-spacing: .14em;
+		text-transform: uppercase;
+		border-bottom-color: var(--gw-champagne);
+	}
+
+	/* ---------- FLEET ---------- */
+	& .woocommerce ul.products li.product { border-radius: var(--gw-r); border-color: var(--gw-line); }
+	& .woocommerce ul.products li.product :is(.woocommerce-loop-product__title, .custom-car-title) {
+		font-family: var(--gw-font-serif);
+		font-size: 1.65rem;
+		font-weight: 600;
+		letter-spacing: 0;
+		line-height: 1.05;
+	}
+	& .woocommerce ul.products li.product .price .amount { color: var(--gw-gold-ink); font-size: 17px; }
+	& .woocommerce ul.products li.product :is(.button, .elementor-button, a.add_to_cart_button, .product_type_variable) {
+		background-color: var(--gw-ink);
+		font-size: 12px;
+		letter-spacing: .14em;
+	}
+	& .e-con.e-child:has(> .elementor-widget-image):has(> .elementor-widget-icon-list.elementor-icon-list--layout-inline):has(.elementor-widget-button) {
+		border-radius: var(--gw-r);
+		& > .elementor-widget-heading:not(.elementor-absolute) .elementor-heading-title {
+			font-family: var(--gw-font-serif);
+			font-size: 1.7rem;
+			font-weight: 600;
+			letter-spacing: 0;
+			line-height: 1.05;
+		}
+		& .elementor-widget-button .elementor-button { font-size: 11.5px; letter-spacing: .1em; padding: 13px 16px; }
+	}
+	& .woocommerce div.product .product_title { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); font-weight: 600; letter-spacing: -0.015em; }
+
+	/* Hire a Car grid: the theme's own CSS sets these two classes with
+	   !important (Poppins, 10px-radius gold pill), so overriding them
+	   needs !important as well. Scoped to those classes only. */
+	& .custom-car-title {
+		font-family: var(--gw-font-serif) !important;
+		font-size: 1.7rem !important;
+		font-weight: 600 !important;
+		letter-spacing: 0 !important;
+		line-height: 1.05 !important;
+	}
+	& .custom-book-btn {
+		font-family: var(--gw-font-body);
+		background-color: var(--gw-ink);
+		color: var(--gw-white);
+		border: 0;
+		border-radius: var(--gw-r-sm);
+		text-transform: uppercase;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: .14em;
+		min-height: 48px;
+		margin-top: 18px;
+		transition: background-color var(--gw-dur) var(--gw-ease);
+	}
+	& .custom-book-btn:hover { background-color: var(--gw-gold-deep) !important; color: var(--gw-white) !important; }
+
+	/* ---------- Forms ---------- */
+	& :is(.elementor-field-group .elementor-field, .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio)) {
+		border-radius: var(--gw-r-sm);
+		background-color: var(--gw-paper);
+	}
+	& .elementor-popup-modal .dialog-widget-content { border-radius: var(--gw-r); }
+	& .elementor-popup-modal :is(h2, h3).elementor-heading-title { font-family: var(--gw-font-serif); font-weight: 600; }
+
+	/* ---------- Footer ---------- */
+	& .elementor-location-footer > .elementor-section:first-child,
+	& .elementor-location-footer > .e-con:first-child {
+		background-color: #0A0907;
+		background-image: radial-gradient(900px 300px at 15% 0%, rgba(200, 169, 81, .09), transparent 60%);
+		border-top: 2px solid var(--gw-champagne);
+	}
+	& .elementor-location-footer .elementor-heading-title {
+		font-family: var(--gw-font-body);
+		font-size: 12px;
+		letter-spacing: .22em;
 	}
 }
 

@@ -17,7 +17,8 @@
 
 ## What the plugin does
 - Adds one stylesheet and one small script (no libraries). Both load after Elementor.
-- Loads Poppins (500/600/700) and Inter (400/500/600) instead of the 18 weights and italics Elementor loads for each, to cut font downloads.
+- Loads Cormorant Garamond (serif, for display headings), Poppins (500/600/700) and Inter (400/500/600) instead of the 18 weights and italics Elementor loads for Poppins and Inter, to cut font downloads.
+- Applies the **premium theme**: ink and champagne-gold surfaces, serif display headings, tracked uppercase buttons, sharper corners and hairline gold details. All text, prices, links and features are unchanged.
 - Corrects the WhatsApp number in the browser (see below).
 - On phones, shows a slim **Call · WhatsApp · Book a car** bar at the bottom and hides the floating chat bubble, which was covering text. Tablets and desktops keep the bubble.
 - Adds accessible names to icon-only buttons, a visible keyboard focus ring and AA contrast on gold buttons.

@@ -51,7 +51,7 @@ add_action(
 
 		wp_enqueue_style(
 			'gowheels-refine-fonts',
-			'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap',
+			'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap',
 			array(),
 			null
 		);
