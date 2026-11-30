@@ -1,0 +1,14 @@
+{
+	"_note": "Exact-text corrections applied to front-end HTML only. Remove an entry once it is fixed in WordPress. See AUDIT.md 5.8.",
+	"replace": {
+		"Home &#8211; Contct</p>": "Home &#8211; Contact</p>",
+		"Mombasa, Nanyuki, and Nanyuki.": "Mombasa, Nanyuki, and Naivasha.",
+		"Executive Vans &amp;Buses<": "Executive Vans &amp; Buses<",
+		"Family &amp; Group Travel ( Vans)<": "Family &amp; Group Travel (Vans)<",
+		">Booking Now<": ">Book Now<",
+		">View Project<": ">View Service<",
+		"/about-us/%20\"": "/about-us/\"",
+		"wa.me/+2540793373705": "wa.me/254793373705",
+		"2540793373705": "254793373705"
+	}
+}

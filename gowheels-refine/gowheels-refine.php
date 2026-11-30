@@ -161,25 +161,27 @@ function gw_refine_normalise_ke_number( $number ) {
 }
 
 /**
- * Before the WhatsApp widget script boots, correct the contact data it reads
- * from the page. This covers the case where the option name differs between
- * plugin versions.
+ * Exact-text corrections from fixes.json (typos, the malformed WhatsApp
+ * number, a menu URL with a trailing space). Front-end HTML only; stored
+ * content is untouched. Remove entries once fixed in WordPress.
  */
 add_action(
-	'wp_footer',
+	'template_redirect',
 	function () {
-		if ( gw_refine_is_elementor_editor() ) {
+		if ( is_admin() || wp_doing_ajax() || is_feed() || gw_refine_is_elementor_editor() ) {
 			return;
 		}
-		?>
-<script id="gowheels-refine-wa-fix">
-(function(){var fix=function(s){return String(s).replace(/(wa\.me\/|phone=|"phone":")\+?2540(\d{9})/g,'$1254$2');};
-document.querySelectorAll('.qlwapp[data-contacts]').forEach(function(el){el.setAttribute('data-contacts',fix(el.getAttribute('data-contacts')));});
-document.querySelectorAll('a[href*="wa.me/"],a[href*="whatsapp.com/send"]').forEach(function(a){a.setAttribute('href',fix(a.getAttribute('href')));});})();
-</script>
-		<?php
-	},
-	19 // Footer scripts (including Social Chat) print at priority 20.
+		$json = json_decode( (string) file_get_contents( GW_REFINE_DIR . 'fixes.json' ), true );
+		if ( empty( $json['replace'] ) ) {
+			return;
+		}
+		$map = $json['replace'];
+		ob_start(
+			function ( $html ) use ( $map ) {
+				return strtr( $html, $map );
+			}
+		);
+	}
 );
 
 /**

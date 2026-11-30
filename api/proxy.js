@@ -19,6 +19,7 @@ const ACTION_BAR = `<nav class="gw-actionbar" aria-label="Quick contact">
 <a class="gw-actionbar__item gw-actionbar__item--primary" href="/hire-a-car/"><span>Book a car</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
 </nav>`;
 
+const FIXES = require('../gowheels-refine/fixes.json').replace;
 const WA_BAD = /(wa\.me\/|phone=|&quot;phone&quot;:&quot;|"phone":")\+?2540(\d{9})/g;
 
 function transform(html) {
@@ -29,6 +30,8 @@ function transform(html) {
   );
   // 2. WhatsApp: "2540793…" is not a valid number; "254793…" is.
   html = html.replace(WA_BAD, '$1254$2');
+  // 2b. Same exact-text corrections the plugin applies.
+  for (const [from, to] of Object.entries(FIXES)) html = html.split(from).join(to);
   // 3. Drop Elementor's 18-weight Poppins/Inter requests; the refine font request replaces them.
   html = html.replace(/<link[^>]+id=['"]elementor-gf-(?:poppins|inter)-css['"][^>]*>/gi, '');
   // 4. Styling, fonts, noindex.
