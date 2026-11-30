@@ -87,6 +87,7 @@ ${jsonld}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="top"><div class="wrap top__in">
 <a class="brand" href="/" aria-label="${esc(S.brand)} home"><img src="${esc(S.logo)}" alt="${esc(S.brand)}: ${esc(S.tagline)}" width="160" height="44"></a>
 <nav class="top__links" aria-label="Main">${TOP.map(([h, l]) => `<a href="${h}"${route === h ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>
@@ -161,27 +162,23 @@ pages['/'] = () => {
 		title: S.brand, route: '/', ogImage: H.image,
 		desc: 'Go-Wheels is your trusted mobility partner in Kenya: car hire, earn with your car, rent-to-own, 4×4 game drives and car import across Nairobi, Mombasa, Nanyuki and Naivasha.',
 		body: `
-<section class="hero"><div class="wrap hero__grid">
-<div>
-<p class="eyebrow">Car hire · Earn · Rent to own</p>
-<h1 class="h-xl">${H.headline.map((l, i) => `<a href="${H.links[i]}"><small>0${i + 1}</small><span>${esc(l)}</span></a>`).join('')}</h1>
-<p class="lead hero__text">${esc(H.text)}</p>
-<div class="hero__cta"><a class="btn btn--ink" href="/fleet/">Book a car ${ico.arrow}</a><a class="btn" href="/contact/">Get in touch</a><a class="btn btn--wa" href="${wa('Hello Go-Wheels, I’m interested in your car hire services.')}" target="_blank" rel="noopener">${ico.wa} WhatsApp</a></div>
-</div>
-<div class="hero__media"><img src="${esc(H.image)}" alt="A Go-Wheels customer getting into a car" fetchpriority="high" decoding="async">
-<form class="finder" id="finder" action="/fleet/" method="get"><h2>Find your car</h2>
-<div class="field"><label for="fc" class="sr">Type of car</label><select id="fc" name="c"><option value="">Any type of car</option>${collections.map((c) => `<option value="${c.slug}">${esc(c.title)}</option>`).join('')}</select></div>
-<div class="finder__row"><div class="field"><label for="ff">Pick-up</label><input id="ff" type="date" name="from"></div><div class="field"><label for="ft">Return</label><input id="ft" type="date" name="to"></div></div>
-<div class="field"><label for="fw" class="sr">Town</label><select id="fw" name="town"><option value="">Any town</option>${S.towns.map((t) => `<option>${t}</option>`).join('')}</select></div>
+<section class="hero2"><img class="hero2__bg" src="${esc(H.image)}" alt="" fetchpriority="high" decoding="async">
+<div class="wrap hero2__in">
+<p class="eyebrow hero2__eyebrow">Car hire · Earn · Rent to own</p>
+<h1 class="hero2__h1">${H.headline.map((l, i) => `<a href="${H.links[i]}" style="--i:${i}"><small>0${i + 1}</small><span>${esc(l)}</span></a>`).join('')}</h1>
+<div class="hero2__row"><p class="lead hero2__text">${esc(H.text)}</p>
+<div class="hero__cta"><a class="btn btn--gold" href="/fleet/">Book a car ${ico.arrow}</a><a class="btn btn--ghost-light" href="/contact/">Get in touch</a><a class="btn btn--wa" href="${wa('Hello Go-Wheels, I’m interested in your car hire services.')}" target="_blank" rel="noopener">${ico.wa} WhatsApp</a></div></div>
+<form class="finder finder--bar" id="finder" action="/fleet/" method="get"><div class="field"><label for="fc">Type of car</label><select id="fc" name="c"><option value="">Any type of car</option>${collections.map((c) => `<option value="${c.slug}">${esc(c.title)}</option>`).join('')}</select></div>
+<div class="field"><label for="ff">Pick-up</label><input id="ff" type="date" name="from"></div><div class="field"><label for="ft">Return</label><input id="ft" type="date" name="to"></div>
+<div class="field"><label for="fw">Town</label><select id="fw" name="town"><option value="">Any town</option>${S.towns.map((t) => `<option>${t}</option>`).join('')}</select></div>
 <button class="btn btn--ink" type="submit">See available cars ${ico.arrow}</button></form>
-</div>
 </div></section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee__track">${[0, 1].map(() => `<span>${S.towns.join('</span><span>')}</span><span>Airport transfers</span><span>Short-term rentals</span><span>Long-term rentals</span><span>4×4 safari</span>`).join('')}</div></div>
 
 <section class="section"><div class="wrap about">
 <div class="rv"><p class="eyebrow">About us</p><h2 class="h-lg">${esc(S.about.title)}</h2><div class="lead" style="margin-top:24px">${S.about.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-<div class="stats">${S.about.stats.map((s) => `<div class="stat"><b>${s.n}</b><span>${s.l}</span></div>`).join('')}</div>
+<div class="stats">${S.about.stats.map((s) => `<div class="stat"><b data-count="${s.n}">${s.n}</b><span>${s.l}</span></div>`).join('')}</div>
 <p style="margin-top:32px"><a class="btn btn--ink" href="/about/">Learn more ${ico.arrow}</a></p></div>
 <div class="about__imgs rv"><img src="${esc(S.about.images[0])}" alt="Go-Wheels rental car on the road" loading="lazy"><img src="${esc(S.about.images[1])}" alt="Go-Wheels rental car by the water" loading="lazy"></div>
 </div></section>
@@ -348,7 +345,7 @@ pages['/about/'] = () => {
 	return layout({
 		title: 'About us', route: '/about/', desc: A.intro,
 		body: `${pageHead('About us', A.title, A.intro)}
-<section class="section" style="padding-top:0"><div class="wrap"><div class="stats" style="margin-top:0">${S.about.stats.map((s) => `<div class="stat"><b>${s.n}</b><span>${s.l}</span></div>`).join('')}</div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap"><div class="stats" style="margin-top:0">${S.about.stats.map((s) => `<div class="stat"><b data-count="${s.n}">${s.n}</b><span>${s.l}</span></div>`).join('')}</div></div></section>
 <section class="section dark"><div class="wrap about"><div class="rv"><p class="eyebrow">Our drivers</p><h2 class="h-lg">Meet our top drivers</h2><p class="lead muted" style="margin-top:24px">${esc(A.drivers)}</p></div><div class="about__imgs rv"><img src="${esc(S.about.images[0])}" alt="" loading="lazy"><img src="${esc(S.about.images[1])}" alt="" loading="lazy"></div></div></section>
 <section class="section"><div class="wrap cols2"><div><p class="eyebrow">Why choose Go-Wheels</p><h2 class="h-lg">Why choose Go-Wheels Car Hire?</h2></div><ul class="ticks">${S.whyChoose.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></div></section>
 <section class="section" style="padding-top:0"><div class="banner rv"><img src="${esc(S.banner.image)}" alt="" loading="lazy"><h2 class="h-lg" style="max-width:14ch">${esc(S.banner.title)}</h2><p>${esc(S.banner.text)}</p><a class="btn btn--gold" href="/fleet/">Book a car ${ico.arrow}</a></div></section>`
