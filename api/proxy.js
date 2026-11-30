@@ -55,7 +55,11 @@ module.exports = async (req, res) => {
       return res.end('This preview is read-only. Use the live site to submit forms.');
     }
     const incoming = new URL(req.url, 'http://preview.local');
-    const rawPath = incoming.searchParams.get('path') || '';
+    // The rewrite passes the original path as ?path=. If that is ever missing,
+    // fall back to the request path itself.
+    const rawPath = incoming.searchParams.has('path')
+      ? incoming.searchParams.get('path')
+      : incoming.pathname;
     incoming.searchParams.delete('path');
     const qs = incoming.searchParams.toString();
     const target = `${ORIGIN}/${rawPath.replace(/^\/+/, '')}${qs ? '?' + qs : ''}`;

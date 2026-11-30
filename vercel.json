@@ -2,7 +2,26 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node scripts/build-preview.js",
   "outputDirectory": "public",
-  "functions": { "api/proxy.js": { "maxDuration": 20 } },
-  "rewrites": [{ "source": "/:path*", "destination": "/api/proxy?path=:path*" }],
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+  "functions": {
+    "api/proxy.js": {
+      "maxDuration": 20
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(?<path>.*)",
+      "destination": "/api/proxy?path=:path"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
 }
