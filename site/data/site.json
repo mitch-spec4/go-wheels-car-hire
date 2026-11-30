@@ -1,0 +1,214 @@
+{
+  "company": "Go-Wheels Car Hire & Sales Ltd",
+  "brand": "Go-Wheels",
+  "tagline": "Your trusted mobility partner",
+  "logo": "https://gowheels.co.ke/wp-content/uploads/2025/08/GO-WHEELS-Logo-Design-1-1.png",
+  "phones": ["+254793373705", "+254723630231"],
+  "phonesDisplay": ["+254 793 373 705", "+254 723 630 231"],
+  "whatsapp": "254793373705",
+  "email": "info@gowheels.co.ke",
+  "address": "Northern Bypass, off Kiambu Road, near Glee Hotel, Runda, Nairobi.",
+  "hoursVisibleOnContactPage": "Mon - Thu: 6am - 10pm   Sat - Sun : 6am - 9am",
+  "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.9204548139396!2d36.83182!3d-1.2155557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f3f5d22c47fc7%3A0xdc53e73b304a6c08!2sGO-WHEELS!5e0!3m2!1sen!2s!4v1779111824062!5m2!1sen!2s",
+  "towns": ["Nairobi", "Mombasa", "Nanyuki", "Naivasha"],
+  "socials": [
+    { "name": "Instagram", "url": "https://www.instagram.com/gowheelshire" },
+    { "name": "LinkedIn", "url": "https://www.linkedin.com/in/go-wheels-kenya-878599358" },
+    { "name": "X", "url": "https://x.com/gowheelskenya" },
+    { "name": "TikTok", "url": "https://www.tiktok.com/@gowheelskenya" }
+  ],
+  "termsUrl": "https://gowheels.co.ke/terms-and-policies/",
+
+  "hero": {
+    "headline": ["Hire a car,", "list your car and earn,", "or rent a car to own"],
+    "links": ["/fleet/", "/earn/", "/rent-to-own/"],
+    "text": "Go-Wheels is your trusted mobility partner in Kenya. We offer car hire, earn with your car, rent-to-own, 4×4 game drive experiences, and car import services. Serving Nairobi, Mombasa, Nanyuki and Naivasha",
+    "image": "https://gowheels.co.ke/wp-content/uploads/2025/08/banner.jpg"
+  },
+
+  "about": {
+    "title": "High Quality Car Rental in Kenya.",
+    "paragraphs": [
+      "At Go-Wheels, we are your trusted mobility partner in Kenya, offering reliable car hire services in Nairobi, Mombasa, Nanyuki, and Naivasha. Whether you need a vehicle for airport transfers, short-term use, long-term rental, or 4×4 safari travel, we provide well-maintained and affordable options tailored to your needs.",
+      "We offer a diverse fleet including saloon cars, SUVs, 7-seaters, and luxury vehicles—ensuring comfort, safety, and convenience for both business and leisure travel."
+    ],
+    "images": [
+      "https://gowheels.co.ke/wp-content/uploads/2025/08/New-Project-20-1.jpg",
+      "https://gowheels.co.ke/wp-content/uploads/2025/08/New-Project-25-5-1.jpg"
+    ],
+    "page": {
+      "title": "About Go-Wheels",
+      "intro": "Go-Wheels is your end-to-end mobility partner — operating across Nairobi, Mombasa, Nanyuki and Naivasha. We’re redefining car ownership, access, and travel for individuals, tourists, and businesses.",
+      "drivers": "At Go-Wheels, our drivers are more than chauffeurs — they are trusted travel partners. Each one is carefully selected for their professionalism, safety record, and local expertise, ensuring every journey is smooth and stress-free. Whether you need a punctual airport transfer, a knowledgeable game drive guide, or a reliable long-distance driver, our top drivers are here to give you peace of mind on the road."
+    },
+    "stats": [
+      { "n": "6+", "l": "Years in business" },
+      { "n": "300+", "l": "Monthly bookings" },
+      { "n": "200+", "l": "Car owners trust us" }
+    ]
+  },
+
+  "collections": [
+    { "slug": "town-economy", "title": "Town & Economy Cars", "image": "toyota-vitz" },
+    { "slug": "economy-sedans", "title": "Economy Sedans", "image": "toyota-premio" },
+    { "slug": "safari-tour", "title": "Mid SUVs, Crossovers & Luxury Sedans", "image": "mazda-cx5" },
+    { "slug": "family-group", "title": "Family & Group Travel (Vans)", "image": "toyota-noah" },
+    { "slug": "buses-shuttles", "title": "Luxury & Executive Cars", "image": "range-rover" },
+    { "slug": "pickups-utility", "title": "Pickups & Utility Vehicles", "image": "toyota-hilux-single-double-cabin" },
+    { "slug": "weddings-events", "title": "Executive Vans & Buses", "image": "toyota-coaster-22-33-seater" }
+  ],
+
+  "services": [
+    { "title": "Airport Transfers", "text": "On-time airport transfers in Nairobi & Mombasa with comfortable executive cars, SUVs, and vans.", "image": "https://gowheels.co.ke/wp-content/uploads/2025/09/anna-gru-EzTGFKfEdmM-unsplash.jpg", "href": "/travel/", "cta": "View packages" },
+    { "title": "Short-Term Rentals", "text": "We provide daily, weekly, monthly, and yearly car rental options to suit your travel, corporate, or personal needs.", "image": "https://gowheels.co.ke/wp-content/uploads/2025/08/crosby-hinze-nsKQWNucrPE-unsplash.jpg", "href": "/fleet/", "cta": "Browse the fleet" },
+    { "title": "Long-Term Rentals", "text": "Affordable monthly car hire in Kenya with servicing, insurance, and replacements included.", "image": "https://gowheels.co.ke/wp-content/uploads/2025/08/zenigame-photo-oaZ9WEVW7g8-unsplash.jpg", "href": "/fleet/", "cta": "See monthly rates" }
+  ],
+
+  "steps": [
+    { "title": "Choose Your Car", "text": "Browse our wide fleet of saloon cars, SUVs, 7-seaters, luxury rides, and powerful 4×4 vehicles, designed to meet every travel need with comfort, reliability, and style.\n\nChoose from a variety of well-maintained options perfect for family trips, business travel, or adventurous journeys, ensuring a smooth and enjoyable driving experience every time.", "image": "https://gowheels.co.ke/wp-content/uploads/2026/04/carbuying_918132_717.webp" },
+    { "title": "Book Easily", "text": "Reserve your vehicle easily through multiple convenient options, including our website, email, WhatsApp, or by directly calling our friendly support team for quick assistance.\n\nWe ensure a smooth booking process with prompt responses and reliable service, making it simple for you to secure the perfect ride anytime, anywhere with complete peace of mind.", "image": "https://gowheels.co.ke/wp-content/uploads/2026/04/car-service-icon-sign-symbol_538-1024x718-1.webp" },
+    { "title": "Finalize Paperwork", "text": "Quickly upload your Driver’s License, ID, and rental details through our secure and user-friendly platform, eliminating the need for lengthy paperwork and saving you valuable time.\n\nOur streamlined process ensures your information is handled safely while making verification fast and hassle-free, so you can focus on enjoying your journey without unnecessary delays or complications.", "image": "https://gowheels.co.ke/wp-content/uploads/2026/04/dealership-offered-various-finance-options-600nw-2466746547.webp" },
+    { "title": "Car Delivery", "text": "We deliver your car directly to the airport, your home, or your workplace, fully prepared and ready for you to drive without any delays or inconvenience.\n\nEnjoy the ease of having your vehicle brought right to your doorstep, ensuring a seamless start to your journey with comfort, reliability, and complete peace of mind.", "image": "https://gowheels.co.ke/wp-content/uploads/2026/04/shutterstock_714680155-1-scaled-1.jpg" }
+  ],
+  "stepsIntro": "Hiring a car with Go-Wheels is fast, simple, and stress-free. In just four steps, you can book online, upload your driver’s license and ID, and have a fully insured car delivered to your airport, home, or workplace. Whether you need short-term car hire in Nairobi or long-term rentals in Mombasa, Nanyuki, or Naivasha, Go-Wheels makes mobility easy and reliable.",
+
+  "banner": { "title": "Drive The Journey You Deserve", "text": "Trusted cars, trusted drivers, because you deserve more than just a trip.", "image": "https://gowheels.co.ke/wp-content/uploads/2025/09/scott-osborn-qjEeukjaELE-unsplash-scaled.jpg" },
+
+  "reviews": [
+    { "text": "Best car hire experience I've had in Kenya. I booked online and the car was delivered to the airport on time, spotless and ready to go. The whole process was smooth and stress-free. Highly recommend Go-Wheels.", "who": "Car hire customer", "image": "https://gowheels.co.ke/wp-content/uploads/2025/08/smiling-african-american-man-wearing-glasses.webp" },
+    { "text": "They really made my trip easy. I needed a car for two weeks in Nanyuki and Go-Wheels handled everything. The driver was professional, the car was well-maintained, and the support team kept checking in. Great service!", "who": "Car hire customer, Nanyuki", "image": "" },
+    { "text": "Earned income without the hassle. I listed my 2 cars with Go-Wheels last year and every month I receive my payouts on time. They take care the cars. It's truly passive income for me.", "who": "Car owner, Earn With My Car", "image": "https://gowheels.co.ke/wp-content/uploads/2025/08/portrait-of-young-man-wearing-eyeglasses.webp" }
+  ],
+
+  "faqIntro": "At Go-Wheels, we make mobility simple, flexible, and reliable, whether you’re hiring a car, leasing your own to earn, or driving towards ownership. Whatever your journey, we’ve got you covered.",
+  "faqs": [
+    { "q": "What do I need to hire a car with Go-Wheels?", "a": "You only need a valid Driver’s License, National ID/Passport, and rental details. Everything is submitted online for a quick, paperless process." },
+    { "q": "Do you deliver cars to customers?", "a": "Yes ✅ We deliver directly to your airport, home, or workplace in Nairobi, Mombasa, Nanyuki, and Naivasha." },
+    { "q": "Can I lease my car and earn with Go-Wheels?", "a": "Absolutely. We manage and maintain your car, handle clients, and ensure monthly payouts even when the car isn’t hired." },
+    { "q": "What is Rent-to-Own and how does it work?", "a": "Our Rent-to-Own program lets you drive a car while paying affordable monthly installments. Once the payments are complete, ownership is fully transferred to you." },
+    { "q": "Do you offer short-term and long-term rentals?", "a": "Yes. We provide daily, weekly, monthly, and yearly car rental options to suit your travel, corporate, or personal needs." }
+  ],
+
+  "whyChoose": ["Wide range of cars", "Flexible rental options", "Self-drive or chauffeur-driven", "Serving locals, tourists, corporates, and expats", "No hidden Costs."],
+
+  "travel": {
+    "hero": { "title": "Land in Kenya. We Handle the Rest.", "text": "From airport transfers and hotel stays to safari vehicles, game drives, camping trips, bike adventures and cross-country travel – Go-Wheels helps you move around Kenya with confidence", "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Kenya-Packagees-Hero-Image.jpg", "waText": "Hi Go-Wheels, I’m planning a trip to Kenya and would like help with travel packages, transport and accommodation options." },
+    "intro": "Choose from airport transfers, safari adventures, camping trips, corporate travel and custom Kenya travel experiences designed for comfort and convenience.",
+    "packages": [
+      { "title": "Airport Transfer + Hotel / Airbnb Support", "text": "For diaspora and international visitors landing at JKIA who need pickup, car hire and accommodation support.", "include": ["JKIA pickup/drop-off", "Chauffeured transfer", "Hotel or Airbnb support", "Optional self-drive car after arrival."], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Airport-Transfer-Hotel-Airbnb-Support.jpg", "wa": "Hi Go-Wheels, I’m interested in your Airport Transfer & Hotel Support package. Please share more details about pickup, chauffeur service and accommodation support." },
+      { "title": "Safari & Game Drive Services", "text": "For visitors going to Nairobi National Park, Maasai Mara, Amboseli, Ol Pejeta, Naivasha and other safari destinations", "include": ["4x4 Prado / Land Cruiser", "Optional driver-guide", "Game-drive-ready vehicles", "Multi-day safari support."], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Safari-Game-Drive-Services.jpg", "wa": "Hi Go-Wheels, I’m interested in your Safari & Game Drive package. I’d like more information about the 4x4 vehicles, destinations and travel support." },
+      { "title": "4x4 Adventure & Challenge Packages", "text": "For clients who want strong off-road vehicles for challenging terrains, team-building, outdoor travel or 4×4 experiences.", "include": ["4x4 SUVs", "Off-road support", "Professional driver option", "Ideal for adventure routes"], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/4x4-Adventure-Challenge-Packages.jpg", "wa": "Hi Go-Wheels, I’m interested in your 4x4 Adventure & Challenge package. Please share details about vehicle options and off-road travel support." },
+      { "title": "Camping Services & Gear Packages", "text": "For clients who want road trips with tents, camping gear, outdoor cooking, lake trips and weekend adventures.", "include": ["Car + camping gear", "Tent and outdoor essentials", "Optional bike rack", "Suggested destinations"], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Camping-Services-Gear-Packages.jpg", "wa": "Hi Go-Wheels, I’m interested in your Camping Services & Gear package. Please share more details about camping equipment, travel options and destinations." },
+      { "title": "Cross-Country Trips", "text": "For long-distance travel within Kenya and approved cross-border trips where applicable, subject to documentation and approval.", "include": ["Long-distance car hire", "Driver option", "Route planning support", "Cross-border guidance where applicable"], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Cross-Country-Trips.jpg", "wa": "Hi Go-Wheels, I’m interested in your Cross-Country Travel package. Please share details about long-distance travel options and driver support." },
+      { "title": "Overland Trucks & Group Travel", "text": "For groups, schools, corporates, churches, tourists and adventure teams requiring larger travel solutions.", "include": ["Overland truck options", "Group transfers", "Camping truck options", "Driver and logistics support"], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Overland-Trucks-Group-Travel.jpg", "wa": "Hi Go-Wheels, I’m interested in your Overland Trucks & Group Travel package. Please share more information about group transport and travel logistics." },
+      { "title": "Car + Bike Lifestyle Packages", "text": "For cycling lovers, weekend riders, tourists and fitness/adventure clients.", "include": ["Car + bicycle", "Car + bike rack", "Car + bike + camping gear", "Great for Naivasha, Nanyuki, Limuru, Tigoni and trails."], "image": "https://gowheels.co.ke/wp-content/uploads/2026/05/Car-Bike-Lifestyle-Packages.jpg", "wa": "Hi Go-Wheels, I’m interested in your Car + Bike Lifestyle package. Please share details about bike racks, cycling routes and travel support." },
+      { "title": "City & Corporate Transfer Packages", "text": "For business visitors, conferences, VIP errands, hotel transfers and Nairobi movements.", "include": ["Airport to hotel", "Hotel to meetings", "Chauffeured car", "Premium and executive options"], "image": "", "imageCar": "mercedes-benz-e-class", "wa": "Hi Go-Wheels, I’m interested in your City & Corporate Transfer package. Please share more details about executive travel and chauffeur services." }
+    ],
+    "why": { "title": "Trusted Travel Support Across Kenya", "text": "From airport arrivals to safari adventures and cross-country trips, Go-Wheels provides reliable travel solutions designed for comfort, flexibility and peace of mind.", "points": ["Premium Maintained Vehicles", "Airport Pickup Assistance", "Flexible Travel Packages", "Adventure Ready Fleet"] },
+    "formIntro": "Planning a holiday, safari adventure, business visit or cross-country trip in Kenya? Share your travel details and our team will help you choose the right vehicle, travel support and package for your journey.",
+    "options": {
+      "Travelers": ["1-2 Travelers", "3-5 Travelers", "6-10 Travelers", "10+ Travelers"],
+      "Package interest": ["Airport Transfers", "Safari Packages", "4x4 Adventure Trips", "Camping Packages", "Cross-Country Trips", "Overland Group Travel", "Bike Lifestyle Packages", "Corporate Transfers"],
+      "Vehicle": ["Prado", "Land Cruiser", "SUV", "Executive Sedan", "Van", "Overland Truck"],
+      "Budget": ["Under $300", "$300 - $700", "$700 - $1500"],
+      "Accommodation support": ["Yes", "No"],
+      "Driver required": ["Yes", "No"],
+      "Travel type": ["Holiday", "Business", "Safari", "Camping", "Adventure", "Family Visit"]
+    }
+  },
+
+  "earn": {
+    "title": "Car Leasing",
+    "lead": "Welcome to Go-Wheels Car Leasing, where your car works for you. If you own a vehicle in Nairobi, Mombasa, Nanyuki, or Naivasha, you can lease it with us and earn guaranteed monthly income without stress. We handle everything while you enjoy reliable payouts. Trusted by over 200 car owners, Go-Wheels takes excellent care of your car and ensures you are paid without fail on the last day of every month.",
+    "subTitle": "Earn Stress-Free Income Through Car Leasing",
+    "sub": "By leasing your car to us, you enjoy guaranteed monthly payouts, professional fleet management, and peace of mind knowing your vehicle is well-maintained. Join the club of happy and satisfied car owners.",
+    "howTitle": "How Car Leasing Works",
+    "how": "With Go-Wheels Car Leasing, your car can pay for itself. If you already own a vehicle on loan, simply list it with us and let your monthly earnings cover the repayments. If you’re planning to buy a car but don’t have the full amount, you can get started by paying only a deposit — we help you lease it out and earn steady income. Bring your car, and we turn it into a hassle-free investment that gives you guaranteed payouts every month.",
+    "steps": [
+      { "title": "Submit Your Car Details", "text": "Share your vehicle’s photos and information with us (make, model, year, and condition)" },
+      { "title": "Car Inspection & Agreement", "text": "We inspect your car, finalize paperwork, and sign a clear leasing contract." },
+      { "title": "Screening & Approval", "text": "We take your car through our professional screening checks to confirm it meets our standards." },
+      { "title": "Start Earning", "text": "Once approved, your car is listed, managed, and you start earning guaranteed income every last day of the month." }
+    ],
+    "benefitsLead": "Join 200+ car owners already earning with the trusted Go-Wheels Car Leasing Program. Leasing your car with Go-Wheels is the smartest way to generate passive income in Kenya while enjoying professional fleet management and guaranteed monthly payouts.",
+    "whyTitle": "Why Lease Your Car with Go-Wheels?",
+    "why": "Our car leasing solutions in Nairobi, Mombasa, Naivasha, and Nanyuki are designed to give you stress-free earnings while we handle everything, from vehicle maintenance, servicing, insurance follow ups, and corporate rentals to client management.",
+    "benefits": [
+      ["Earn Monthly Passive Income", "Turn your car into a money-making asset. Get guaranteed payouts at the end of every month."],
+      ["Full Vehicle Management", "Go-Wheels handles insurance, service, and fleet care so you never worry about breakdowns or client issues."],
+      ["Car Loan Repayment Support", "If you have a car loan, let your vehicle pay itself off while you focus on other priorities."],
+      ["Easy Exit & Upgrade", "Many car owners started with one car and now manage several vehicles through our program. Upgrade or exit anytime."],
+      ["Trusted by 200+ Car Owners", "Proven system with transparent reporting and timely payments, building long-term trust."],
+      ["Ideal for Individuals & Companies", "Perfect for anyone looking to create extra income or businesses seeking professional fleet leasing in Kenya."]
+    ],
+    "summary": "Leasing your car with Go-Wheels means predictable monthly income, zero stress, and professional fleet management — all while preserving your capital and growing your investment.",
+    "portfolio": [
+      "Toyota Vitz, Demio, Nissan Note, Honda fit, Swift",
+      "Toyota Axio, Fielder, Allion, Premio, Sylphy",
+      "Toyota Harrier, RAV4, Subaru Forester, Mazda CX-5, Subaru Outback",
+      "Toyota Noah, Voxy, Nissan Serena, Stepwagon, Alphard, Hiace",
+      "Range Rover, Mercedes-Benz, BMW, Prados, Lexus",
+      "Prado, Land Cruiser, Hilux, Ford Ranger, Single cabs, Tour land cruisers, Campers."
+    ],
+    "earnings": [
+      ["Toyota Vitz", "35,000 – 40,000"],
+      ["Honda Fit", "35,000 – 40,000"],
+      ["Nissan Note", "35,000 – 40,000"],
+      ["Toyota Axio / Fielder", "50,000 – 55,000"],
+      ["Toyota Noah / Voxy", "70,000 – 90,000"],
+      ["Harrier / CX5 / Xtrail", "75,000 – 120,000"],
+      ["Prado / Land Cruiser", "100,000 – 200,000+"]
+    ],
+    "onboarding": "Now onboarding for: Nairobi, Mombasa, Nanyuki & Naivasha",
+    "formTitle": "Submit your Car and start earning today",
+    "formText": "Join 200+ car owners already earning stress-free with Go-Wheels.",
+    "brands": ["Toyota", "Nissan", "Mazda", "Honda", "Subaru", "Mercedes Benz", "BMW", "Land Rover/Range Rover", "Lexus", "Audi", "Mitsubishi", "Isuzu", "Ford", "Volkswagen (VW)", "Jaguar"]
+  },
+
+  "rto": {
+    "title": "Own a Car the Smart Way",
+    "sub": "Drive Today, Own It Tomorrow",
+    "heading": "Our Rent-to-Own Program",
+    "intro": ["Own your dream car through our flexible rent-to-own program. Affordable deposits, low monthly payments. Ideal for startups, entrepreneurs, and first-time car owners", "Buying a car in Kenya can be tough, especially with the high upfront costs and strict bank loan requirements. That’s why we created our Rent-to-Own program, a flexible path to car ownership that lets you drive now and pay gradually, without breaking the bank.", "With us, you don’t just hire a car, you’re on the road to becoming a full car owner."],
+    "how": [
+      ["Choose Your Car", "Pick from our wide range of reliable, fully serviced, and insured vehicles."],
+      ["Pre-Qualification", "Quick and easy screening to ensure the car matches your budget and needs."],
+      ["Affordable Deposit + Monthly Installments", "Start with a small deposit, then enjoy predictable monthly payments while using the car."],
+      ["Drive & Earn", "Use the car for business, family, or personal needs while paying for it."],
+      ["Ownership Transfer", "Once the final payment is made, we immediately transfer the logbook to your name."]
+    ],
+    "idealTitle": "Ideal For",
+    "ideal": [
+      ["Startups & Entrepreneurs", "Grow your hustle while driving a car that pays for itself."],
+      ["Individuals Without Full Loan Eligibility", "No long bank processes, no hidden charges."],
+      ["Young Professionals & Families", "Get reliable mobility without debt stress."],
+      ["Anyone Seeking Flexible Ownership", "Drive today, own tomorrow."]
+    ],
+    "trust": [
+      ["Quality & Reliable", "Our rent-to-own cars in Kenya are carefully selected, serviced, and maintained to guarantee reliability, comfort, and long-term value."],
+      ["Licensed & Fully Insured", "Every car in our lease-to-own program is properly licensed and comprehensively insured, giving you full confidence and protection throughout your journey to ownership."],
+      ["Expert Support", "From application to logbook transfer, our team provides step-by-step guidance so you can own your dream car without stress."],
+      ["Available 24/7", "We’re always on call, whether it’s questions about payments, booking, or ownership, our 24/7 support ensures a smooth experience."]
+    ],
+    "flow": ["Choose Your Car", "Sign Agreement", "Pay Initial Deposit", "Drive & Pay Monthly", "Stay Flexible", "Own It!"],
+    "formTitle": "Get a Free Quote Today",
+    "cta": { "title": "Need Car Hire, Leasing, or Rent-to-Own?", "text": "Let’s Get You Started." }
+  },
+
+  "import": {
+    "title": "Car Importing Made Easy",
+    "sub": "Japan, UK, South Africa",
+    "lead": "Import your next car with ease. We source, inspect, ship, and clear cars from Japan, the UK, and South Africa. Transparent fees, no surprises.",
+    "headline": "Import Your Next Car with Confidence",
+    "custom": "Custom Car Import Service",
+    "customText": "Looking for a specific make, model, or year? Let us handle the entire import process. From sourcing, shipping, clearing to delivery, Go-Wheels does it all.",
+    "from": ["Japan", "United Kingdom", "South Africa"],
+    "services": ["Vehicle Sourcing & Negotiation", "Pre-Shipment Inspection", "Insurance & Duty Calculation", "Port Clearance & Door-to-Door Delivery"]
+  },
+
+  "contact": {
+    "title": "Get in Touch"
+  },
+
+  "bookingPopupTitle": "Book Your Selected Cars here."
+}

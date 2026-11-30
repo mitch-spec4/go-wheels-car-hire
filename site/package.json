@@ -1,0 +1,7 @@
+{
+  "name": "go-wheels-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Go-Wheels redesigned front end: static pages generated from the live site's fleet, copy and articles.",
+  "scripts": { "build": "node build.js" }
+}
