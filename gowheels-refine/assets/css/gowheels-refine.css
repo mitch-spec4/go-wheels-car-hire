@@ -1,0 +1,1150 @@
+/*!
+ * Go-Wheels Refine: visual layer
+ * ------------------------------------------------------------------
+ * Refines the existing Elementor site. It does not replace it.
+ *  - Every rule sits under `body.gw-refine:not(#gw)`. The `:not(#gw)`
+ *    gives the selector ID-level weight, so it outranks Elementor's
+ *    per-widget rules without using !important.
+ *  - Per-widget colour choices (gold, white or black buttons) are kept.
+ *    Shape, type, spacing and motion are unified.
+ *  - Browsers without CSS nesting ignore this file and show the
+ *    original design.
+ * ------------------------------------------------------------------ */
+
+:root {
+	/* Brand: same hues as the Elementor kit, used more deliberately */
+	--gw-gold: #A47C1B;          /* kit secondary: accents, rules, icons */
+	--gw-gold-deep: #8F6C17;     /* fills behind white text (AA 4.9:1) */
+	--gw-gold-ink: #7E5F12;      /* gold text on white/cream (AA) */
+	--gw-champagne: #C8A951;     /* kit primary: gold on dark surfaces */
+	--gw-ink: #15130F;           /* warm near-black */
+	--gw-ink-2: #23201B;
+	--gw-text: #3B372F;
+	--gw-muted: #6B655B;
+	--gw-line: #E6DFD2;
+	--gw-line-dark: rgba(255, 255, 255, .12);
+	--gw-cream: #F6F1EA;         /* existing section cream */
+	--gw-paper: #FBF9F5;
+	--gw-white: #FFFFFF;
+
+	--gw-font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--gw-font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	--gw-r-sm: 8px;
+	--gw-r: 14px;
+	--gw-r-lg: 20px;
+	--gw-shadow-1: 0 1px 2px rgba(21, 19, 15, .05), 0 2px 8px rgba(21, 19, 15, .04);
+	--gw-shadow-2: 0 2px 4px rgba(21, 19, 15, .04), 0 12px 32px -8px rgba(21, 19, 15, .14);
+	--gw-ease: cubic-bezier(.2, .7, .2, 1);
+	--gw-dur: .28s;
+
+	--gw-section-y: clamp(64px, 5vw + 32px, 112px);
+}
+
+body.gw-refine:not(#gw) {
+
+	/* ==============================================================
+	   1. Base typography
+	   ============================================================== */
+	font-family: var(--gw-font-body);
+	color: var(--gw-text);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+
+	/* Elementor set Lexend, Inter, Outfit and Poppins by hand on each
+	   widget. These rules map them all onto one pair. */
+	& :is(p, li, td, th, label, input, select, textarea, blockquote,
+		.elementor-widget-text-editor, .elementor-icon-list-text, .elementor-image-box-description,
+		.elementor-icon-box-description, .elementskit-commentor-content p, .ekit-accordion--content,
+		.elementskit-post-body p, .elementor-progress-text, .wpc-filters-section, .woocommerce-product-details__short-description) {
+		font-family: var(--gw-font-body);
+	}
+
+	& :is(h1, h2, h3, h4, h5, h6, .elementor-heading-title, .elementor-image-box-title, .elementor-icon-box-title,
+		.elementor-headline, .elementskit-post-body .entry-title, .ekit-accordion-title, .elementkit-nav-link,
+		.product_title, .woocommerce-loop-product__title, .custom-car-title, .elementor-counter-title) {
+		font-family: var(--gw-font-display);
+		letter-spacing: -0.022em;
+		text-transform: none; /* the kit forced Title Case On Every Word */
+		text-wrap: balance;
+	}
+
+	& :is(h1, h2, .elementor-widget-heading h1.elementor-heading-title, .elementor-widget-heading h2.elementor-heading-title) {
+		line-height: 1.12;
+	}
+
+	& :is(p, .elementor-widget-text-editor) {
+		text-wrap: pretty;
+	}
+
+	& .elementor-widget-text-editor,
+	& .elementor-widget-text-editor p {
+		line-height: 1.7;
+	}
+
+	/* The kit's Lexend "accent" style was title-casing buttons and labels */
+	& :is(.elementor-button, .elementor-button-text, .elementskit-btn) {
+		text-transform: none;
+	}
+
+	& ::selection { background: var(--gw-champagne); color: var(--gw-ink); }
+
+	& a { transition: color var(--gw-dur) var(--gw-ease); }
+
+	/* Keyboard focus: always visible, never on mouse click */
+	& :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+		outline: 2px solid var(--gw-gold);
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	& .skip-link.screen-reader-text:focus {
+		background: var(--gw-ink);
+		color: var(--gw-white);
+		padding: 12px 18px;
+		border-radius: var(--gw-r-sm);
+		z-index: 100000;
+		top: 12px; left: 12px;
+		clip: auto; clip-path: none; height: auto; width: auto;
+	}
+
+	/* ==============================================================
+	   2. Contrast helpers (classes added by gowheels-refine.js)
+	   ============================================================== */
+	& .gw-gold-bg { background-color: var(--gw-gold-deep); border-color: var(--gw-gold-deep); }
+	& .gw-gold-ink { color: var(--gw-gold-ink); }
+	& .gw-gold-band { background-color: var(--gw-gold-deep); }
+
+	/* ==============================================================
+	   3. Buttons: one shape and motion system. Each widget keeps its
+	      own colour (gold / white / black).
+	   ============================================================== */
+	& .elementor-button {
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 15px;
+		letter-spacing: 0;
+		line-height: 1.2;
+		padding: 15px 26px;
+		min-height: 48px;
+		border-radius: var(--gw-r-sm);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 10px;
+		transition: background-color var(--gw-dur) var(--gw-ease), color var(--gw-dur) var(--gw-ease),
+			border-color var(--gw-dur) var(--gw-ease), box-shadow var(--gw-dur) var(--gw-ease),
+			transform var(--gw-dur) var(--gw-ease);
+	}
+	& .elementor-button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -10px rgba(21, 19, 15, .45); }
+	& .elementor-button:active { transform: translateY(0); box-shadow: none; }
+
+	/* Elementor's "wobble" hover reads as cheap; replace it with the lift above */
+	& .elementor-animation-wobble-horizontal:hover,
+	& .elementor-animation-wobble-horizontal:focus { animation: none; }
+
+	/* A quiet arrow on secondary text links in cards ("View Service", "Learn more") */
+	& .elementskit-btn.whitespace--normal {
+		font-family: var(--gw-font-body);
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--gw-ink);
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 0;
+		border-bottom: 1px solid var(--gw-gold);
+		padding-bottom: 3px;
+	}
+	& .elementskit-btn.whitespace--normal:hover { color: var(--gw-gold-ink); }
+
+	/* ==============================================================
+	   4. Header (Elementor template 248)
+	   ============================================================== */
+	& .elementor-location-header {
+		position: relative;
+		z-index: 50;
+	}
+	/* The floating white bar */
+	& .elementor-location-header .elementor-element-c236d35 {
+		border-radius: var(--gw-r);
+		border: 1px solid rgba(21, 19, 15, .06);
+		box-shadow: var(--gw-shadow-1);
+		transition: box-shadow var(--gw-dur) var(--gw-ease);
+	}
+	&.gw-scrolled .elementor-location-header .elementor-element-c236d35 {
+		box-shadow: var(--gw-shadow-2);
+	}
+
+	/* Main menu (ElementsKit) */
+	& .elementskit-navbar-nav > li > a {
+		font-family: var(--gw-font-body);
+		font-size: 15px;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--gw-ink);
+		position: relative;
+	}
+	@media (min-width: 1025px) {
+		& .elementskit-navbar-nav > li > a::after {
+			content: "";
+			position: absolute;
+			left: 50%; right: 50%;
+			bottom: 2px;
+			height: 1.5px;
+			background: var(--gw-gold);
+			transition: left var(--gw-dur) var(--gw-ease), right var(--gw-dur) var(--gw-ease);
+		}
+		& .elementskit-navbar-nav > li > a:hover::after,
+		& .elementskit-navbar-nav > li.current-menu-item > a::after,
+		& .elementskit-navbar-nav > li.active > a::after {
+			left: 15px; right: 15px;
+		}
+	}
+	& .elementskit-navbar-nav > li > a:hover,
+	& .elementskit-navbar-nav > li.current-menu-item > a,
+	& .elementskit-navbar-nav > li.active > a {
+		color: var(--gw-gold-ink);
+	}
+
+	/* Mobile hamburger and off-canvas panel */
+	& .elementskit-menu-hamburger {
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r-sm);
+		padding: 10px;
+		min-width: 44px; min-height: 44px;
+	}
+	@media (max-width: 1024px) {
+		& .elementskit-menu-container.elementskit-menu-offcanvas-elements {
+			background: var(--gw-paper);
+			box-shadow: -20px 0 60px -20px rgba(21, 19, 15, .3);
+		}
+		& .elementskit-menu-container .elementskit-navbar-nav > li > a {
+			font-family: var(--gw-font-display);
+			font-size: 20px;
+			font-weight: 500;
+			letter-spacing: -0.01em;
+			padding: 16px 24px;
+			border-bottom: 1px solid var(--gw-line);
+		}
+		& .elementskit-menu-close {
+			border: 1px solid var(--gw-line);
+			border-radius: var(--gw-r-sm);
+			width: 44px; height: 44px;
+			color: var(--gw-ink);
+			background: var(--gw-white);
+			font-family: var(--gw-font-body);
+			font-size: 16px;
+		}
+		& .elementskit-menu-overlay.active { background: rgba(21, 19, 15, .45); backdrop-filter: blur(2px); }
+	}
+
+	/* ==============================================================
+	   5. Inner-page title bands (the gold strip with title + breadcrumb)
+	   ============================================================== */
+	& [data-elementor-type="wp-page"] > .elementor-section:first-child.gw-gold-band,
+	& [data-elementor-type="wp-page"] > .e-con:first-child.gw-gold-band {
+		/* Fine vertical light: a hint of depth without a gradient look */
+		background-image:
+			linear-gradient(180deg, rgba(0, 0, 0, .14) 0%, rgba(0, 0, 0, 0) 38%),
+			linear-gradient(0deg, rgba(0, 0, 0, .10) 0%, rgba(0, 0, 0, 0) 40%);
+		border-bottom: 1px solid rgba(0, 0, 0, .18);
+	}
+	& [data-elementor-type="wp-page"] > :first-child.gw-gold-band :is(h1, h2).elementor-heading-title {
+		font-weight: 600;
+		font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+		letter-spacing: -0.03em;
+		color: var(--gw-white);
+	}
+	& [data-elementor-type="wp-page"] > :first-child.gw-gold-band :is(p, .elementor-widget-text-editor) {
+		font-size: 13px;
+		font-weight: 500;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, .82);
+	}
+
+	/* ==============================================================
+	   6. Home: hero (242fca8)
+	   ============================================================== */
+	& .elementor-element-242fca8 > .elementor-background-overlay {
+		/* Deeper at the bottom so the headline sits on firm ground */
+		background-image: linear-gradient(180deg, rgba(10, 9, 7, .35) 0%, rgba(10, 9, 7, .55) 55%, rgba(10, 9, 7, .82) 100%);
+	}
+	& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title {
+		font-weight: 600;
+		font-size: clamp(2.25rem, 1.2rem + 3.6vw, 4.25rem);
+		line-height: 1.06;
+		letter-spacing: -0.035em;
+	}
+	/* "Rent a Car to Own" highlight */
+	& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title span {
+		color: var(--gw-champagne);
+		font-style: normal;
+	}
+	& .elementor-element-242fca8 .elementor-element-005f594 {
+		font-size: 17px;
+		line-height: 1.65;
+		color: rgba(255, 255, 255, .86);
+		max-width: 62ch;
+		margin-inline: auto;
+	}
+	/* Social-proof avatars: tidy overlap ring */
+	& .elementor-element-242fca8 .elementor-widget-image img {
+		border: 2px solid rgba(255, 255, 255, .9);
+		box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+	}
+	& .elementor-element-242fca8 .elementor-widget-image-box .elementor-image-box-title { font-weight: 500; font-size: 15px; }
+	& .elementor-element-242fca8 .elementor-widget-image-box .elementor-image-box-description { color: var(--gw-champagne); font-size: 14px; }
+
+	/* ==============================================================
+	   7. Home: About (1dadce3)
+	   ============================================================== */
+	& .elementor-element-1dadce3 .elementor-widget-heading h2.elementor-heading-title {
+		font-weight: 600;
+		letter-spacing: -0.035em;
+	}
+	/* The big grey headline: give it ink with the second line softened */
+	& .elementor-element-1dadce3 .elementor-element-b3181f3 .elementor-widget-heading .elementor-heading-title {
+		color: var(--gw-ink);
+		font-size: clamp(2.25rem, 1.3rem + 3vw, 4rem);
+	}
+	& .elementor-element-1dadce3 .elementor-widget-image img {
+		border-radius: var(--gw-r-lg);
+	}
+	/* Eyebrow label ("About Us") */
+	& .elementor-element-1dadce3 .elementor-element-0961697 .elementor-heading-title {
+		font-family: var(--gw-font-body);
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: .14em;
+		text-transform: uppercase;
+		color: var(--gw-gold-ink);
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+	}
+	& .elementor-element-1dadce3 .elementor-element-0961697 .elementor-heading-title::before {
+		content: "";
+		width: 28px; height: 1px;
+		background: currentColor;
+	}
+
+	/* Progress bars: thinner and calmer */
+	& .elementor-progress-wrapper {
+		height: 6px;
+		border-radius: 99px;
+		background: var(--gw-line);
+		overflow: visible;
+	}
+	& .elementor-progress-bar {
+		height: 6px;
+		border-radius: 99px;
+		background-color: var(--gw-gold);
+	}
+	& .elementor-progress-bar .elementor-progress-text { display: none; }
+	& .elementor-progress-bar .elementor-progress-percentage {
+		position: absolute;
+		right: 0;
+		top: -26px;
+		font-family: var(--gw-font-body);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--gw-ink);
+		padding: 0;
+	}
+	& .elementor-widget-progress { position: relative; }
+	& .elementor-widget-progress .elementor-progress-wrapper { position: relative; }
+	& .elementor-widget-progress .elementor-title {
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 15px;
+		color: var(--gw-ink);
+	}
+
+	/* ==============================================================
+	   8. Home: services heading (9af9262) + stacking cards (3f7c8fa)
+	   ============================================================== */
+	& .elementor-element-9af9262 h2.elementor-heading-title {
+		font-weight: 600;
+		letter-spacing: -0.035em;
+	}
+	& .elementor-element-3f7c8fa .elementor-motion-effects-element {
+		border-radius: var(--gw-r-lg);
+		overflow: hidden;
+		border: 1px solid var(--gw-line);
+		box-shadow: var(--gw-shadow-2);
+		background: var(--gw-white);
+	}
+	& .elementor-element-3f7c8fa .elementor-widget-image img {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	& .elementor-element-3f7c8fa h2.elementor-heading-title {
+		font-size: clamp(1.25rem, 1rem + .8vw, 1.6rem);
+		font-weight: 600;
+		color: var(--gw-ink);
+	}
+	& .elementor-element-3f7c8fa .elementor-widget-text-editor {
+		font-size: 15px;
+		color: var(--gw-muted);
+	}
+	@media (min-width: 768px) {
+		& .elementor-element-3f7c8fa .elementor-motion-effects-element { max-width: 760px; margin-inline: auto; }
+	}
+	/* Service-card text buttons ("View Service") behave like refined links */
+	& .elementor-element-3f7c8fa .elementor-button {
+		min-height: 0;
+		padding: 0 0 3px;
+		background: transparent;
+		border-bottom: 1px solid var(--gw-gold);
+		border-radius: 0;
+		color: var(--gw-ink);
+		box-shadow: none;
+	}
+	& .elementor-element-3f7c8fa .elementor-button:hover { color: var(--gw-gold-ink); transform: none; }
+
+	/* ==============================================================
+	   9. Home: "Drive The Journey" banner (c8c1fd1)
+	   ============================================================== */
+	& .elementor-element-c8c1fd1 .elementor-column,
+	& .elementor-element-c8c1fd1 .elementor-widget-wrap {
+		border-radius: var(--gw-r-lg);
+	}
+	& .elementor-element-c8c1fd1 h2.elementor-heading-title {
+		font-weight: 600;
+		letter-spacing: -0.035em;
+		font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+	}
+
+	/* ==============================================================
+	   10. How It Works tabs (ElementsKit simple tab)
+	   ============================================================== */
+	& .elementkit-tab-nav {
+		border: 1px solid var(--gw-line);
+		border-radius: 999px;
+		padding: 6px;
+		background: var(--gw-white);
+		box-shadow: var(--gw-shadow-1);
+	}
+	& .elementkit-tab-nav .elementkit-nav-link {
+		border-radius: 999px;
+		font-family: var(--gw-font-body);
+		font-weight: 500;
+		font-size: 15px;
+		color: var(--gw-muted);
+		transition: background-color var(--gw-dur) var(--gw-ease), color var(--gw-dur) var(--gw-ease);
+	}
+	& .elementkit-tab-nav .elementkit-nav-link:hover { color: var(--gw-ink); }
+	& .elementkit-tab-nav .elementkit-nav-link.active {
+		background-color: var(--gw-ink);
+		color: var(--gw-white);
+	}
+	& .elementkit-tab-content .elementkit-tab-pane {
+		border-radius: var(--gw-r-lg);
+		border: 1px solid var(--gw-line);
+		box-shadow: var(--gw-shadow-1);
+	}
+	& .elementkit-tab-content img { border-radius: var(--gw-r); }
+	/* Step number chip ("01") */
+	& .elementkit-tab-content .elementor-widget-heading:first-child .elementor-heading-title,
+	& .elementkit-tab-content .elementor-widget-button .elementor-button {
+		font-variant-numeric: tabular-nums;
+	}
+	@media (max-width: 767px) {
+		& .elementkit-tab-nav { border-radius: var(--gw-r); }
+		& .elementkit-tab-nav .elementkit-nav-link { border-radius: var(--gw-r-sm); }
+	}
+
+	/* ==============================================================
+	   11. Reviews slider (ElementsKit testimonial)
+	   ============================================================== */
+	& .elementskit-single-testimonial-slider {
+		border-radius: var(--gw-r-lg);
+		border: 1px solid var(--gw-line);
+	}
+	& .elementskit-commentor-content p {
+		font-family: var(--gw-font-display);
+		font-weight: 400;
+		font-size: clamp(1.1rem, .95rem + .6vw, 1.4rem);
+		line-height: 1.55;
+		letter-spacing: -0.01em;
+		color: var(--gw-ink);
+	}
+	& .elementskit-stars { gap: 2px; }
+	& .elementskit-stars li i,
+	& .elementskit-stars li svg { color: var(--gw-gold); fill: var(--gw-gold); }
+	/* Watermark quote mark in brand gold instead of the plugin's default blue */
+	& .elementskit-watermark-icon { color: rgba(164, 124, 27, .22); }
+	& .elementskit-watermark-icon svg { fill: rgba(164, 124, 27, .22); }
+	& .elementor-element-4b0be84 .elementor-widget-image img { border-radius: var(--gw-r-lg); }
+	& .elementskit-testimonial-slider .swiper-pagination-bullet { background: var(--gw-muted); opacity: .35; }
+	& .elementskit-testimonial-slider .swiper-pagination-bullet-active { background: var(--gw-gold); opacity: 1; width: 22px; border-radius: 99px; }
+
+	/* ==============================================================
+	   12. FAQ accordion (ElementsKit), everywhere
+	   ============================================================== */
+	& .elementskit-accordion .elementskit-card {
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r);
+		background: var(--gw-white);
+		overflow: hidden;
+		margin-bottom: 10px;
+		transition: border-color var(--gw-dur) var(--gw-ease), box-shadow var(--gw-dur) var(--gw-ease);
+	}
+	& .elementskit-accordion .elementskit-card.active {
+		border-color: rgba(164, 124, 27, .45);
+		box-shadow: var(--gw-shadow-1);
+	}
+	& .elementskit-accordion .ekit-accordion--toggler,
+	& .elementskit-accordion .ekit-accordion--toggler.gw-gold-bg,
+	& .elementskit-accordion .elementskit-card-body,
+	& .elementskit-accordion .elementskit-card-body.gw-gold-bg {
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+	}
+	& .elementskit-accordion .ekit-accordion--toggler {
+		padding: 20px 24px;
+		color: var(--gw-ink);
+	}
+	& .elementskit-accordion .ekit-accordion-title {
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--gw-ink);
+		letter-spacing: -0.01em;
+	}
+	& .elementskit-accordion .ekit_accordion_icon_group,
+	& .elementskit-accordion .ekit_accordion_icon_group :is(i, svg) {
+		color: var(--gw-gold);
+		fill: var(--gw-gold);
+	}
+	& .elementskit-accordion .elementskit-card-body {
+		padding: 0 24px 22px;
+	}
+	& .elementskit-accordion .elementskit-card-body,
+	& .elementskit-accordion .elementskit-card-body p {
+		color: var(--gw-text);
+		font-size: 15.5px;
+		line-height: 1.7;
+	}
+
+	/* ==============================================================
+	   13. Blog cards (ElementsKit blog posts) + blog archive
+	   ============================================================== */
+	& .elementskit-post-image-card {
+		border-radius: var(--gw-r-lg);
+		overflow: hidden;
+		background: var(--gw-white);
+		border: 1px solid var(--gw-line);
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		transition: box-shadow var(--gw-dur) var(--gw-ease), transform var(--gw-dur) var(--gw-ease);
+	}
+	& .elementskit-post-image-card:hover { box-shadow: var(--gw-shadow-2); transform: translateY(-3px); }
+	& .elementskit-entry-thumb { display: block; overflow: hidden; }
+	& .elementskit-entry-thumb img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		height: auto;
+		object-fit: cover;
+		transition: transform .8s var(--gw-ease);
+	}
+	& .elementskit-post-image-card:hover .elementskit-entry-thumb img { transform: scale(1.04); }
+	& .elementskit-post-body { padding: 22px 24px 26px; flex: 1; display: flex; flex-direction: column; }
+	& .elementskit-post-body .entry-title { margin-bottom: 10px; }
+	& .elementskit-post-body .entry-title a {
+		font-size: 19px;
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--gw-ink);
+	}
+	& .elementskit-post-body .entry-title a:hover { color: var(--gw-gold-ink); }
+	& .elementskit-post-body p { font-size: 15px; color: var(--gw-muted); line-height: 1.6; }
+	& .elementskit-post-body .btn-wraper { margin-top: auto; padding-top: 8px; }
+
+	/* Theme (Hello) templates: blog archive, single posts, policies */
+	& .site-main .page-header .entry-title,
+	& .site-main > .page-header h1 {
+		font-family: var(--gw-font-display);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
+		color: var(--gw-ink);
+	}
+	& .site-main.post-type-archive,
+	& .site-main.archive,
+	& body.blog .site-main,
+	& .site-main.post,
+	& .site-main.page:not(.elementor) {
+		padding-block: clamp(32px, 4vw, 64px) var(--gw-section-y);
+	}
+	& .site-main .page-content :is(p, li) { font-size: 17px; line-height: 1.75; color: var(--gw-text); max-width: 72ch; }
+	& .site-main .page-content :is(h2, h3) { color: var(--gw-ink); margin-top: 1.6em; }
+	& .site-main .post .entry-title a,
+	& .site-main article.post .entry-title a { color: var(--gw-ink); font-family: var(--gw-font-display); font-weight: 600; letter-spacing: -0.02em; }
+	& .site-main article.post .entry-title a:hover { color: var(--gw-gold-ink); }
+	& .site-main article.post { padding-block: 28px; border-bottom: 1px solid var(--gw-line); }
+	& .site-main article.post img { border-radius: var(--gw-r); }
+	& .site-main .pagination,
+	& .site-main nav.navigation { margin-top: 40px; font-weight: 600; }
+	& .site-main .page-content a,
+	& .site-main .pagination a { color: var(--gw-gold-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+	/* ==============================================================
+	   14. Fleet: WooCommerce grid (Hire a Car, product categories)
+	   ============================================================== */
+	& .woocommerce ul.products {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 20px;
+		margin: 0;
+	}
+	& .woocommerce ul.products::before,
+	& .woocommerce ul.products::after { display: none; }
+	@media (max-width: 1024px) { & .woocommerce ul.products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+	@media (max-width: 560px)  { & .woocommerce ul.products { grid-template-columns: 1fr; } }
+
+	& .woocommerce ul.products li.product {
+		width: auto;
+		float: none;
+		margin: 0;
+		padding: 0 0 18px;
+		background: var(--gw-white);
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r-lg);
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		box-shadow: none;
+		transition: box-shadow var(--gw-dur) var(--gw-ease), transform var(--gw-dur) var(--gw-ease), border-color var(--gw-dur) var(--gw-ease);
+	}
+	& .woocommerce ul.products li.product:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--gw-shadow-2);
+		border-color: transparent;
+	}
+	& .woocommerce ul.products li.product > a.woocommerce-LoopProduct-link {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		color: inherit;
+	}
+	/* Soft studio backdrop behind every car photo; same ratio for all */
+	& .woocommerce ul.products li.product a img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		margin: 0 0 16px;
+		border-radius: 0;
+		background: linear-gradient(180deg, #F3F1ED 0%, #E9E5DE 100%);
+		transition: transform .8s var(--gw-ease);
+	}
+	& .woocommerce ul.products li.product:hover a img { transform: scale(1.03); }
+	& .woocommerce ul.products li.product :is(.woocommerce-loop-product__title, .custom-car-title) {
+		font-size: 19px;
+		font-weight: 600;
+		color: var(--gw-ink);
+		padding: 0 20px;
+		margin: 0 0 6px;
+		line-height: 1.25;
+	}
+	& .woocommerce ul.products li.product .price {
+		padding: 0 20px;
+		margin: 0 0 6px;
+		font-family: var(--gw-font-body);
+		color: var(--gw-muted);
+		font-size: 14px;
+		font-weight: 400;
+		display: block;
+	}
+	& .woocommerce ul.products li.product .price .amount {
+		color: var(--gw-ink);
+		font-weight: 600;
+		font-size: 18px;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: -0.01em;
+	}
+	& .woocommerce ul.products li.product .custom-car-desc {
+		padding: 0 20px;
+		font-size: 14px;
+		color: var(--gw-muted);
+		line-height: 1.55;
+	}
+	& .woocommerce ul.products li.product :is(.button, .elementor-button, a.add_to_cart_button, .product_type_variable) {
+		margin: auto 20px 0;
+		width: calc(100% - 40px);
+		min-height: 46px;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: var(--gw-r-sm);
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 15px;
+		background-color: var(--gw-ink);
+		color: var(--gw-white);
+		transition: background-color var(--gw-dur) var(--gw-ease);
+	}
+	& .woocommerce ul.products li.product :is(.button, .elementor-button, a.add_to_cart_button, .product_type_variable):hover {
+		background-color: var(--gw-gold-deep);
+		color: var(--gw-white);
+	}
+	& .woocommerce ul.products li.product .onsale {
+		background: var(--gw-gold-deep);
+		border-radius: 99px;
+		min-height: 0; min-width: 0;
+		padding: 4px 12px;
+		line-height: 1.4;
+		font-size: 12px;
+	}
+
+	/* Filter sidebar (wpc filters) */
+	& .wpc-filters-section { margin-bottom: 26px; }
+	& .wpc-filter-header .widget-title,
+	& .wpc-filter-header .wpc-filter-title {
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 13px;
+		letter-spacing: .12em;
+		text-transform: uppercase;
+		color: var(--gw-ink);
+	}
+	& .wpc-filters-section .wpc-filter-label-wrapper,
+	& .wpc-filters-section .wpc-term-item-content-wrapper {
+		border-radius: 99px;
+		transition: background-color var(--gw-dur) var(--gw-ease), border-color var(--gw-dur) var(--gw-ease), color var(--gw-dur) var(--gw-ease);
+	}
+	& .wpc-filters-section .wpc-filter-link { color: var(--gw-text); font-size: 14px; }
+	& .wpc-term-count { color: var(--gw-muted); font-size: 12px; }
+	& .gw-empty-term { opacity: .45; }
+	& .wpc-filters-range-inputs input,
+	& .wpc-filters-section input[type="number"] {
+		border-radius: var(--gw-r-sm);
+		border: 1px solid var(--gw-line);
+		font-variant-numeric: tabular-nums;
+	}
+	& .wpc-filters-section .ui-slider-range,
+	& .wpc-filters-section .noUi-connect { background: var(--gw-gold); }
+	& .wpc-filters-section .ui-slider-handle,
+	& .wpc-filters-section .noUi-handle { border-color: var(--gw-gold); border-radius: 50%; box-shadow: var(--gw-shadow-1); }
+	& .wpc-filters-main-wrap select { border-radius: var(--gw-r-sm); }
+
+	/* ==============================================================
+	   15. Fleet: category collection cards (Town & Economy, Sedans …)
+	       These are Elementor containers: image + code badge + name +
+	       spec list + price/Book Now. Detected structurally with :has().
+	   ============================================================== */
+	& .e-con.e-child:has(> .elementor-widget-image):has(> .elementor-widget-icon-list.elementor-icon-list--layout-inline):has(.elementor-widget-button) {
+		background: var(--gw-white);
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r-lg);
+		overflow: hidden;
+		position: relative;
+		transition: box-shadow var(--gw-dur) var(--gw-ease), transform var(--gw-dur) var(--gw-ease), border-color var(--gw-dur) var(--gw-ease);
+
+		&:hover { box-shadow: var(--gw-shadow-2); transform: translateY(-3px); border-color: transparent; }
+
+		& > .elementor-widget-image img {
+			width: 100%;
+			aspect-ratio: 16 / 9;
+			height: auto;
+			object-fit: contain;
+			background: linear-gradient(180deg, #F3F1ED 0%, #E9E5DE 100%);
+			border-radius: var(--gw-r);
+		}
+		/* Vehicle code badge (SE002 …) */
+		& > .elementor-absolute .elementor-heading-title {
+			font-family: var(--gw-font-body);
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: .1em;
+			border-radius: 99px;
+			font-variant-numeric: tabular-nums;
+		}
+		& > .elementor-widget-heading:not(.elementor-absolute) .elementor-heading-title {
+			font-size: 19px;
+			font-weight: 600;
+			color: var(--gw-ink);
+		}
+		& > .elementor-widget-divider .elementor-divider-separator { border-color: var(--gw-line); }
+		& .elementor-icon-list--layout-inline .elementor-icon-list-item { font-size: 13.5px; }
+		& .elementor-icon-list--layout-inline .elementor-icon-list-text { color: var(--gw-muted); }
+		& .elementor-icon-list--layout-inline .elementor-icon-list-icon :is(i, svg) { color: var(--gw-gold); fill: var(--gw-gold); }
+		/* Price */
+		& .e-con .elementor-widget-heading .elementor-heading-title {
+			font-family: var(--gw-font-body);
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.4;
+			color: var(--gw-ink);
+			font-variant-numeric: tabular-nums;
+		}
+		& .elementor-widget-button .elementor-button { min-height: 44px; padding: 12px 20px; }
+	}
+
+	/* Category hero ("CHOOSE YOUR CAR / Town & Economy Cars Collection") */
+	& .elementor-widget-animated-headline .elementor-headline {
+		font-weight: 600;
+		letter-spacing: -0.03em;
+	}
+	& .elementor-widget-animated-headline .elementor-headline-dynamic-wrapper path { stroke: var(--gw-gold); }
+
+	/* ==============================================================
+	   16. Single product page (car detail)
+	   ============================================================== */
+	& .woocommerce div.product .product_title {
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+		color: var(--gw-ink);
+	}
+	& .woocommerce div.product p.price,
+	& .woocommerce div.product span.price {
+		color: var(--gw-ink);
+		font-weight: 600;
+		font-size: 24px;
+		font-variant-numeric: tabular-nums;
+	}
+	& .woocommerce div.product div.images img { border-radius: var(--gw-r-lg); background: #F1EEE8; }
+	& .woocommerce .woocommerce-breadcrumb { font-size: 13px; color: var(--gw-muted); }
+	& .woocommerce .woocommerce-breadcrumb a { color: var(--gw-gold-ink); }
+	& .woocommerce div.product .woocommerce-tabs ul.tabs { padding: 0; border-bottom: 1px solid var(--gw-line); }
+	& .woocommerce div.product .woocommerce-tabs ul.tabs::before { display: none; }
+	& .woocommerce div.product .woocommerce-tabs ul.tabs li {
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		margin: 0 24px 0 0;
+		padding: 0;
+	}
+	& .woocommerce div.product .woocommerce-tabs ul.tabs li::before,
+	& .woocommerce div.product .woocommerce-tabs ul.tabs li::after { display: none; }
+	& .woocommerce div.product .woocommerce-tabs ul.tabs li a { padding: 12px 0; font-weight: 500; color: var(--gw-muted); }
+	& .woocommerce div.product .woocommerce-tabs ul.tabs li.active a { color: var(--gw-ink); box-shadow: inset 0 -2px 0 var(--gw-gold); }
+	& .woocommerce div.product form.cart .variations select { min-height: 46px; }
+	& .woocommerce :is(button.button, a.button, input.button, #respond input#submit) {
+		border-radius: var(--gw-r-sm);
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		padding: 14px 24px;
+		min-height: 48px;
+		transition: background-color var(--gw-dur) var(--gw-ease);
+	}
+	& .woocommerce :is(button.button.alt, a.button.alt, .single_add_to_cart_button) {
+		background-color: var(--gw-gold-deep);
+		color: var(--gw-white);
+	}
+	& .woocommerce :is(button.button.alt, a.button.alt, .single_add_to_cart_button):hover {
+		background-color: var(--gw-ink);
+	}
+
+	/* ==============================================================
+	   17. Forms: Elementor Pro, Contact Form 7, WooCommerce
+	   ============================================================== */
+	& :is(.elementor-field-group .elementor-field, .wpcf7-form-control:not(.wpcf7-submit):not(.wpcf7-checkbox):not(.wpcf7-radio),
+		.woocommerce form .input-text, .woocommerce form select, .woocommerce div.product form.cart select,
+		.comment-form :is(input[type="text"], input[type="email"], textarea)) {
+		font-family: var(--gw-font-body);
+		font-size: 15px;
+		color: var(--gw-ink);
+		background-color: var(--gw-white);
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r-sm);
+		min-height: 50px;
+		padding: 12px 16px;
+		box-shadow: none;
+		transition: border-color var(--gw-dur) var(--gw-ease), box-shadow var(--gw-dur) var(--gw-ease);
+	}
+	& :is(.elementor-field-group textarea.elementor-field, textarea.wpcf7-form-control) { min-height: 120px; line-height: 1.6; }
+	& :is(.elementor-field-group .elementor-field, .wpcf7-form-control, .woocommerce form .input-text, .woocommerce form select):focus {
+		outline: none;
+		border-color: var(--gw-gold);
+		box-shadow: 0 0 0 3px rgba(164, 124, 27, .18);
+	}
+	& :is(.elementor-field-group .elementor-field, .wpcf7-form-control)::placeholder { color: #8C867B; opacity: 1; }
+	& .elementor-field-group .elementor-select-wrapper::before { color: var(--gw-muted); }
+	& .elementor-field-group > label,
+	& .wpcf7-form label {
+		font-family: var(--gw-font-body);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--gw-ink);
+		margin-bottom: 6px;
+	}
+	& .elementor-field-type-submit .elementor-button,
+	& .wpcf7-submit {
+		min-height: 52px;
+		border-radius: var(--gw-r-sm);
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 15px;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+	& .wpcf7-submit {
+		background-color: var(--gw-gold-deep);
+		color: var(--gw-white);
+		border: 0;
+		padding: 14px 32px;
+		cursor: pointer;
+		transition: background-color var(--gw-dur) var(--gw-ease);
+	}
+	& .wpcf7-submit:hover { background-color: var(--gw-ink); }
+	& .wpcf7 form .wpcf7-response-output { border-radius: var(--gw-r-sm); padding: 12px 16px; margin: 16px 0 0; font-size: 14px; }
+	& .wpcf7-not-valid-tip,
+	& .elementor-message-danger { font-size: 13px; }
+
+	/* Booking popup (Elementor popup #1125 and others) */
+	& .elementor-popup-modal .dialog-widget-content {
+		border-radius: var(--gw-r-lg);
+		box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .45);
+		overflow: hidden;
+	}
+	& .elementor-popup-modal .dialog-close-button {
+		width: 40px; height: 40px;
+		border-radius: 50%;
+		background: var(--gw-white);
+		display: grid;
+		place-items: center;
+		box-shadow: var(--gw-shadow-1);
+	}
+	& .elementor-popup-modal { background-color: rgba(21, 19, 15, .55); }
+
+	/* ==============================================================
+	   18. Icon boxes & image boxes (Rent to Own, About stats, packages)
+	   ============================================================== */
+	& .elementor-widget-icon-box .elementor-icon-box-title,
+	& .elementor-widget-image-box .elementor-image-box-title { font-weight: 600; color: inherit; }
+	& .elementor-widget-icon-box .elementor-icon-box-description,
+	& .elementor-widget-image-box .elementor-image-box-description { line-height: 1.65; }
+	& .elementor-widget-icon-list .elementor-icon-list-icon :is(i, svg) { transition: transform var(--gw-dur) var(--gw-ease); }
+
+	/* Contact page map: rounded frame */
+	& .elementor-widget-google_maps iframe,
+	& .elementor-custom-embed iframe {
+		border-radius: var(--gw-r-lg);
+		filter: grayscale(.35) contrast(1.02);
+	}
+
+	/* Tables (Earn With My Car: sample earnings) */
+	& .elementor-widget-text-editor table,
+	& .elementor-widget-html table {
+		border-collapse: separate;
+		border-spacing: 0;
+		width: 100%;
+		border: 1px solid var(--gw-line);
+		border-radius: var(--gw-r);
+		overflow: hidden;
+		font-variant-numeric: tabular-nums;
+	}
+	& :is(.elementor-widget-text-editor, .elementor-widget-html) :is(th, td) {
+		padding: 14px 18px;
+		border: 0;
+		border-bottom: 1px solid var(--gw-line);
+		text-align: left;
+	}
+	& :is(.elementor-widget-text-editor, .elementor-widget-html) th {
+		background: var(--gw-ink);
+		color: var(--gw-white);
+		font-weight: 600;
+		font-size: 14px;
+	}
+	& :is(.elementor-widget-text-editor, .elementor-widget-html) tr:nth-child(even) td { background: var(--gw-paper); }
+	& :is(.elementor-widget-text-editor, .elementor-widget-html) tr:last-child td { border-bottom: 0; }
+
+	/* ==============================================================
+	   19. Footer (Elementor template 283)
+	   ============================================================== */
+	& .elementor-location-footer > .elementor-section:first-child,
+	& .elementor-location-footer > .e-con:first-child {
+		background-color: var(--gw-ink);
+		border-top: 1px solid rgba(200, 169, 81, .35);
+	}
+	& .elementor-location-footer .elementor-heading-title {
+		font-family: var(--gw-font-body);
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: .14em;
+		text-transform: uppercase;
+		color: var(--gw-champagne);
+	}
+	& .elementor-location-footer :is(.elementor-widget-text-editor, .elementor-widget-text-editor p) {
+		color: rgba(255, 255, 255, .68);
+		font-size: 15px;
+		line-height: 1.75;
+	}
+	& .elementor-location-footer .elementor-icon-list-text {
+		color: rgba(255, 255, 255, .78);
+		font-size: 15px;
+		transition: color var(--gw-dur) var(--gw-ease);
+	}
+	& .elementor-location-footer a:hover .elementor-icon-list-text { color: var(--gw-champagne); }
+	& .elementor-location-footer .elementor-icon-list-item { padding-block: 3px; }
+	& .elementor-location-footer .elementor-icon-list-icon :is(i, svg) { color: var(--gw-champagne); fill: var(--gw-champagne); }
+	/* The logo sits on a hard white rectangle; give it a proper plate */
+	& .elementor-location-footer .elementor-widget-image img {
+		border-radius: var(--gw-r-sm);
+		background: var(--gw-white);
+		padding: 8px 12px;
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
+	}
+	/* Bottom bar: hairline and smaller type */
+	& .elementor-location-footer .elementor-element-124c2c8 {
+		border-top: 1px solid var(--gw-line-dark);
+		padding-top: 22px;
+	}
+	& .elementor-location-footer .elementor-element-124c2c8 :is(p, .elementor-widget-text-editor, .elementor-heading-title) {
+		font-size: 13px;
+		letter-spacing: 0;
+		text-transform: none;
+		color: rgba(255, 255, 255, .55);
+		font-weight: 400;
+	}
+	/* Social icons: outline circles that fill gold on hover */
+	& .elementor-location-footer .elementor-social-icon {
+		background-color: transparent;
+		border: 1px solid rgba(255, 255, 255, .22);
+		transition: background-color var(--gw-dur) var(--gw-ease), border-color var(--gw-dur) var(--gw-ease);
+	}
+	& .elementor-location-footer .elementor-social-icon :is(i, svg) { color: rgba(255, 255, 255, .85); fill: rgba(255, 255, 255, .85); }
+	& .elementor-location-footer .elementor-social-icon:hover { background-color: var(--gw-gold-deep); border-color: var(--gw-gold-deep); }
+	& .elementor-location-footer .elementor-social-icon:hover :is(i, svg) { color: var(--gw-white); fill: var(--gw-white); }
+
+	/* ==============================================================
+	   20. WhatsApp floating button (Social Chat / qlwapp)
+	   ============================================================== */
+	& .qlwapp__button.qlwapp__button--button {
+		font-family: var(--gw-font-body);
+		font-weight: 600;
+		font-size: 15px;
+		box-shadow: 0 10px 28px -10px rgba(0, 0, 0, .45);
+		transition: transform var(--gw-dur) var(--gw-ease), box-shadow var(--gw-dur) var(--gw-ease);
+	}
+	& .qlwapp__button.qlwapp__button--button:hover { transform: translateY(-2px); }
+
+	/* ==============================================================
+	   21. Mobile action bar (markup from the plugin, phones only)
+	   ============================================================== */
+	& .gw-actionbar { display: none; }
+
+	@media (max-width: 767px) {
+		& .gw-actionbar {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1.35fr;
+			gap: 8px;
+			position: fixed;
+			left: 10px; right: 10px;
+			bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+			z-index: 9990;
+			padding: 6px;
+			background: rgba(21, 19, 15, .94);
+			-webkit-backdrop-filter: saturate(1.4) blur(10px);
+			backdrop-filter: saturate(1.4) blur(10px);
+			border-radius: 16px;
+			box-shadow: 0 14px 40px -12px rgba(0, 0, 0, .55);
+			transition: transform .35s var(--gw-ease), opacity .35s var(--gw-ease);
+		}
+		& .gw-actionbar--hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+		& .gw-actionbar__item {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			min-height: 48px;
+			border-radius: 11px;
+			font-family: var(--gw-font-body);
+			font-size: 14px;
+			font-weight: 600;
+			color: var(--gw-white);
+			text-decoration: none;
+			-webkit-tap-highlight-color: transparent;
+		}
+		& .gw-actionbar__item:active { background: rgba(255, 255, 255, .08); }
+		& .gw-actionbar__item svg { flex: none; color: var(--gw-champagne); }
+		& .gw-actionbar__item--primary { background: var(--gw-gold-deep); }
+		& .gw-actionbar__item--primary svg { color: var(--gw-white); }
+		& .gw-actionbar__item--primary:active { background: var(--gw-gold); }
+
+		/* The bar replaces the floating bubble on phones; it covered body text */
+		& .qlwapp { display: none; }
+	}
+
+	/* ==============================================================
+	   22. Reveal on scroll (classes from JS; never applied to content
+	       that starts in view)
+	   ============================================================== */
+	& .gw-reveal {
+		opacity: 0;
+		transform: translateY(14px);
+		transition: opacity .7s var(--gw-ease), transform .7s var(--gw-ease);
+	}
+	& .gw-reveal.gw-reveal--in { opacity: 1; transform: none; }
+
+	/* ==============================================================
+	   23. Responsive fixes
+	   ============================================================== */
+	@media (max-width: 1024px) {
+		& .elementor-element-3f7c8fa .elementor-motion-effects-element { max-width: 640px; margin-inline: auto; }
+	}
+
+	@media (max-width: 767px) {
+		/* No sideways scroll from overlapping/offset images */
+		& { overflow-x: hidden; }
+		& .elementor-section-wrap,
+		& [data-elementor-type="wp-page"] { overflow-x: clip; }
+
+		/* Home About: the second image was positioned off the left edge */
+		& .elementor-element-1dadce3 .elementor-widget-image { max-width: 100%; }
+		& .elementor-element-1dadce3 .elementor-motion-effects-parent .elementor-widget-image.elementor-absolute,
+		& .elementor-element-1dadce3 .elementor-motion-effects-parent .elementor-widget-image[class*="elementor-absolute"] {
+			position: relative;
+			left: auto; right: auto; top: auto; bottom: auto;
+			inset: auto;
+			width: 100%;
+			margin-top: 14px;
+			transform: none;
+		}
+		& .elementor-element-1dadce3 .elementor-widget-image img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+		& .elementor-element-242fca8 .elementor-element-74bb5d5 .elementor-heading-title { font-size: clamp(2rem, 8.5vw, 2.5rem); line-height: 1.1; }
+		& .elementor-element-242fca8 .elementor-element-005f594 { font-size: 15.5px; }
+		/* Hero buttons: equal width, stacked side by side */
+		& .elementor-element-242fca8 .elementor-element-b3e7d7b .elementor-container { flex-wrap: nowrap; gap: 10px; }
+		& .elementor-element-242fca8 .elementor-element-b3e7d7b .elementor-button { width: 100%; padding-inline: 14px; }
+
+		& h2.elementor-heading-title { letter-spacing: -0.025em; }
+		& .elementor-button { min-height: 46px; }
+
+		/* Space for the action bar so it never hides the footer's last line */
+		.gw-has-actionbar & .elementor-location-footer { padding-bottom: 84px; }
+
+		/* Accordion: comfortable taps */
+		& .elementskit-accordion .ekit-accordion--toggler { padding: 18px 18px; }
+		& .elementskit-accordion .elementskit-card-body { padding: 0 18px 18px; }
+	}
+
+	/* ==============================================================
+	   24. Reduced motion: no transforms or transitions
+	   ============================================================== */
+	@media (prefers-reduced-motion: reduce) {
+		& *, & *::before, & *::after {
+			transition-duration: .01ms;
+			animation-duration: .01ms;
+			animation-iteration-count: 1;
+			scroll-behavior: auto;
+		}
+		& .gw-reveal { opacity: 1; transform: none; }
+		& :is(.elementor-button, .woocommerce ul.products li.product, .elementskit-post-image-card):hover { transform: none; }
+	}
+}
+
+/* Print: drop fixed UI */
+@media print {
+	.gw-actionbar, .qlwapp { display: none !important; }
+	.gw-reveal { opacity: 1 !important; transform: none !important; }
+}
