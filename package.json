@@ -1,0 +1,8 @@
+{
+  "name": "go-wheels-preview",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vercel preview of the live Go-Wheels site with the gowheels-refine styling applied. Not a replacement for the WordPress site.",
+  "scripts": { "build": "node scripts/build-preview.js" },
+  "engines": { "node": ">=20" }
+}
