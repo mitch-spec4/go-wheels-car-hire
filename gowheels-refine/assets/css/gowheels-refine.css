@@ -66,7 +66,9 @@ body.gw-refine:not(#gw) {
 		.product_title, .woocommerce-loop-product__title, .custom-car-title, .elementor-counter-title) {
 		font-family: var(--gw-font-display);
 		letter-spacing: -0.012em;
-		text-transform: none; /* the kit forced Title Case On Every Word */
+		/* Heading case is left as the kit sets it. The stored text mixes
+		   cases ("Amazing car hire Services"), so removing the kit's
+		   capitalisation exposed inconsistencies. See AUDIT.md 5.8. */
 		text-wrap: balance;
 	}
 
@@ -576,11 +578,9 @@ body.gw-refine:not(#gw) {
 		font-size: clamp(2.25rem, 1.4rem + 3vw, 3.5rem);
 		color: var(--gw-ink);
 	}
-	& .site-main.post-type-archive,
-	& .site-main.archive,
-	& body.blog .site-main,
-	& .site-main.post,
-	& .site-main.page:not(.elementor) {
+	/* Plain WordPress templates only (blog, posts, policies). Elementor
+	   pages place their own first section under the header. */
+	&:not(.elementor-page) .site-main {
 		padding-block: clamp(32px, 4vw, 64px) var(--gw-section-y);
 	}
 	/* Direct children only: Elementor pages wrap their content in a div, so
@@ -1492,6 +1492,64 @@ body.gw-refine:not(#gw) {
 		font-family: var(--gw-font-body);
 		font-size: 12px;
 		letter-spacing: .22em;
+	}
+}
+
+/* ======================================================================
+   v1.1 REFINEMENTS
+   Fixes found when re-testing every page against the live site, plus
+   usability polish. Same rules as above: look only, no content changes.
+   ====================================================================== */
+body.gw-refine:not(#gw) {
+
+	/* Header bar: solid white so the logo (a white JPG) sits flush */
+	& .elementor-location-header .elementor-element-c236d35 { background: var(--gw-white); }
+
+	/* Champagne fills behind white text measure about 2.3:1. Classes come
+	   from gowheels-refine.js; ink text on champagne measures 9.6:1. */
+	& .gw-champ-bg,
+	& .gw-champ-bg :is(.elementor-button-text, .elementor-button-icon, i, svg) { color: var(--gw-ink); fill: var(--gw-ink); }
+	& .gw-champ-bg:is(a, button):hover { background-color: var(--gw-ink); color: var(--gw-white); }
+	& .gw-champ-bg:is(a, button):hover :is(.elementor-button-text, .elementor-button-icon, i, svg) { color: var(--gw-white); fill: var(--gw-white); }
+
+	/* Category / Rent to Own photo banners are containers (overlay drawn
+	   with ::before, not a child div). Give them the same ink treatment
+	   as the other inner-page title bands. */
+	& [data-elementor-type="wp-page"] > .e-con.e-parent:first-child::before {
+		background-color: var(--gw-ink);
+		background-image: radial-gradient(900px 320px at 85% -20%, rgba(200, 169, 81, .22), transparent 65%);
+		opacity: .78;
+	}
+	& [data-elementor-type="wp-page"] > .e-con.e-parent:first-child { border-bottom: 1px solid var(--gw-gold-hair); }
+
+	/* WhatsApp bubble: bottom-right corner on tablet and desktop, where it
+	   no longer covers filters or body copy (it sat mid-left). */
+	@media (min-width: 768px) {
+		& .qlwapp__container,
+		& .qlwapp .qlwapp__container--bottom-left {
+			left: auto;
+			right: 24px;
+			bottom: 24px;
+			top: auto;
+		}
+		/* The container is a 430px column; push the button to its right edge */
+		& .qlwapp__container > .qlwapp__button { margin-left: auto; }
+	}
+
+	/* Service-card text links ("View Service") look like underlined text
+	   but need a 44px tap area: an invisible hit box around them. */
+	& .elementor-element-3f7c8fa .elementor-button { position: relative; }
+	& .elementor-element-3f7c8fa .elementor-button::after { content: ""; position: absolute; inset: -18px -10px; }
+
+	@media (max-width: 1024px) {
+		& .elementor-element-c236d35 .elementskit-menu-hamburger { margin-left: auto; }
+	}
+	@media (min-width: 768px) and (max-width: 1024px) {
+		/* The Contact Us column is hidden on tablet but still reserved
+		   ~120px, leaving the menu button floating mid-bar. Collapse a
+		   column only when everything in it is hidden on tablet. */
+		& .elementor-element-c236d35 .elementor-column:has(.elementskit-menu-hamburger) { flex-grow: 1; }
+		& .elementor-element-c236d35 .elementor-column:has(.elementskit-menu-hamburger) ~ .elementor-column:not(:has(.elementor-widget:not(.elementor-hidden-tablet))) { display: none; }
 	}
 }
 

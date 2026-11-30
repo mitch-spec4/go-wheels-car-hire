@@ -175,3 +175,29 @@ Please confirm whether there are two branches (Runda and Kahawa Sukari) or one c
 | Footer | Black slab, white logo box | Ink with a gold hairline, tidy columns, muted links, gold hover |
 
 The deliberate restraint keeps the site from looking template-made: no gradients on text, glassmorphism, emoji or stock icon sets are added, and nothing about the content or layout order changes.
+
+---
+
+## 7. Update: v1.1 (re-audit, 30 November 2026)
+
+Re-tested every page against the live site with the plugin applied (desktop 1440px, tablet 820px, phone 390px).
+
+### Plugin bugs found and fixed
+| Problem | Fix |
+|---|---|
+| A 58px ivory strip sat above every hero, pushing pages down. A padding rule meant for plain WordPress templates matched Elementor pages too. | The rule now applies only to pages not built with Elementor (blog, posts, policies). |
+| Removing the kit's Title Case exposed inconsistent stored text ("Amazing car hire Services", "How it works Car Rental Process"). | The site's own heading case is kept. Sentence case would read more premium, but the stored headings must be edited first (owner action). |
+| White text on champagne buttons (Contact "Send", category "Book Now") measured 2.3:1. | Ink text on champagne (9.6:1). |
+| Category page banners kept the old gold wash while other inner pages used ink. | Same ink band on all inner pages. |
+| The WhatsApp bubble covered the Hire a Car filters and body copy. | Moved to the bottom-right on tablet/desktop. It stays WhatsApp green. Phones keep the action bar. |
+| On tablet the menu button floated about 120px from the edge (the hidden Contact Us column still took space). | That column collapses on tablet only. |
+| "View Service" links on the service cards were 9px tall to tap. | 55px invisible tap area. The look is unchanged. |
+
+### Still needs the owner's confirmation
+Everything in section 5 is still live (checked 30 Nov 2026). One new item:
+- The menu links to `/about-us/%20` (a trailing space in the URL). It redirects (301) to `/about-us/`, so it works, but the menu item's URL should be corrected in **Appearance → Menus**.
+
+### Tests (before vs after, 16 pages × desktop and phone)
+- No links, form fields or buttons lost; no horizontal scroll; no new JavaScript errors.
+- The only link changes are the 9 Kenya Travel Packages WhatsApp links, now corrected to `254793373705`.
+- Working: Book Now booking popup, How It Works tabs, FAQ accordion, contact form validation, mobile menu open/close, and the mobile action bar (Call, WhatsApp, Book a car), which hides while the menu is open.
